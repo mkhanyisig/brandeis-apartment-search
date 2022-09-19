@@ -1,24 +1,22 @@
-# README
+1) 
+Product: Brandeis Apartment Search
+Summary: Brandeis Apartment Search is a two-sided platform where both landlords can post their listing to specifcally Brandeis students and Brandeis students can find housing near campus. For many students finding off campus housing can be very diffcult with mutliple different websites and facebook groups as well as potentially scammers and lack of information on landlords. We want to create a centralized platform safe for Brandeis students with verfied housing as well as landlord reviews so people can see what they're getting into.
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Features: Postings, Search + Filtering(Price, Bedrooms, Bathrooms, In-Laundry Unit, Distance to Campus, etc), Log-In/Sign-Up, WishList, (CRM) - Tenant & Landlord Dashboard. Landlord Reviews (Rate My Professor for landlords).
 
-Things you may want to cover:
+Trello Link: https://trello.com/b/9N1LRoab/brandeis-apartment-search
 
-* Ruby version
+GitHub Link: https://github.com/JiafanHe/brandeis_apartment_search
 
-* System dependencies
+Heroku Link: https://blooming-waters-59803.herokuapp.com/
 
-* Configuration
+Team Distribution: 
+Jiafan & Yunbin - Backend + Database
+Mk+John - Flexible
 
-* Database creation
+Schema So Far:
+Landlord -> Name, Properties, Reviews
+Student -> Name, Class Standing, One Property, Budget, WishList
+Property -> Price, Distance From Campus, # of Rooms, # of Bathrooms, In-Unit Laundry
+Reviews -> Landlord Name, Scores From Past Tenant, Overall Score From All Tenants
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
