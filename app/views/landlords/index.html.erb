@@ -1,0 +1,14 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Landlords</h1>
+
+<div id="landlords">
+  <% @landlords.each do |landlord| %>
+    <%= render landlord %>
+    <p>
+      <%= link_to "Show this landlord", landlord %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New landlord", new_landlord_path %>
