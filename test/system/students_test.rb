@@ -15,7 +15,9 @@ class StudentsTest < ApplicationSystemTestCase
     click_on "New student"
 
     fill_in "Budget", with: @student.budget
+    fill_in "Class standing", with: @student.class_standing
     fill_in "Name", with: @student.name
+    fill_in "Student", with: @student.student_id
     click_on "Create Student"
 
     assert_text "Student was successfully created"
@@ -27,7 +29,9 @@ class StudentsTest < ApplicationSystemTestCase
     click_on "Edit this student", match: :first
 
     fill_in "Budget", with: @student.budget
+    fill_in "Class standing", with: @student.class_standing
     fill_in "Name", with: @student.name
+    fill_in "Student", with: @student.student_id
     click_on "Update Student"
 
     assert_text "Student was successfully updated"
