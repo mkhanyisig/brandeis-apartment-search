@@ -65,6 +65,6 @@ class StudentsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def student_params
-      params.require(:student).permit(:name, :budget)
+      params.require(:student).permit(:student_id, :name, :budget, :class_standing)
     end
 end
