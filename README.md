@@ -20,4 +20,11 @@ Student -> Name, Class Standing, One Property, Budget, WishList
 Property -> Price, Distance From Campus, # of Rooms, # of Bathrooms, In-Unit Laundry
 Reviews -> Landlord Name, Scores From Past Tenant, Overall Score From All Tenants
 
+Rails, I hate you so,
+Give me an A so I can be happy :) - John
+
+
+
+
+hello from yunbin
 Hello, this is Jiafan!
