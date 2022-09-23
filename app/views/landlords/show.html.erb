@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @landlord %>
+
+<div>
+  <%= link_to "Edit this landlord", edit_landlord_path(@landlord) %> |
+  <%= link_to "Back to landlords", landlords_path %>
+
+  <%= button_to "Destroy this landlord", @landlord, method: :delete %>
+</div>
