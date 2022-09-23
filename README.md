@@ -20,3 +20,4 @@ Student -> Name, Class Standing, One Property, Budget, WishList
 Property -> Price, Distance From Campus, # of Rooms, # of Bathrooms, In-Unit Laundry
 Reviews -> Landlord Name, Scores From Past Tenant, Overall Score From All Tenants
 
+Hello, this is Jiafan!
