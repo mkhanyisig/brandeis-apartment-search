@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  is_graduate_allowed: false
+  is_undergrad_allowed: false
+  landlord: one
+  rent_per_month: 1
+  time_from_campus_walking: 1
+  time_from_campus_driving: 1
+  has_onstreet_parking: false
+  has_garage_parking: false
+  number_of_rooms: 1
+  number_of_bathrooms: 1
+  in_unit_laundry: false
+  is_pet_allowed: false
+  is_utilities_included: false
+  is_furnished: false
+  additional_info: MyText
+
+two:
+  is_graduate_allowed: false
+  is_undergrad_allowed: false
+  landlord: two
+  rent_per_month: 1
+  time_from_campus_walking: 1
+  time_from_campus_driving: 1
+  has_onstreet_parking: false
+  has_garage_parking: false
+  number_of_rooms: 1
+  number_of_bathrooms: 1
+  in_unit_laundry: false
+  is_pet_allowed: false
+  is_utilities_included: false
+  is_furnished: false
+  additional_info: MyText

@@ -1,13 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  landlord_id: 1
   name: MyString
-  property_id: 1
-  review_overall: 1
+  email: MyString
+  review_overall: MyString
 
 two:
-  landlord_id: 1
   name: MyString
-  property_id: 1
-  review_overall: 1
+  email: MyString
+  review_overall: MyString

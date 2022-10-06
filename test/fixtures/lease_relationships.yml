@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  student: one
+  property: one
+  landlord: one
+  lease_start_date: 2022-10-06
+  lease_end_date: 2022-10-06
+  paid_security_deposit: false
+  paid_last_month_deposit: false
+
+two:
+  student: two
+  property: two
+  landlord: two
+  lease_start_date: 2022-10-06
+  lease_end_date: 2022-10-06
+  paid_security_deposit: false
+  paid_last_month_deposit: false
