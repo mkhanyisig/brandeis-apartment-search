@@ -5,3 +5,55 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+
+require "faker"
+
+class_standing = ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"]
+for a in 1..100 do
+    cur =  rand(0..4)
+    Student.create!(name: Faker::Name.name,
+    budget: Faker::Number.number(digits: 4), 
+    email: Faker::Internet.email, 
+    class_standing: class_standing[cur])
+
+
+    Landlord.create!(name: Faker::Name.name,
+        review_overall: Faker::Number.number(digits: 1), 
+        email: Faker::Internet.email)
+
+    Property.create!(is_graduate_allowed: Faker::Boolean.boolean,
+        is_undergrad_allowed: Faker::Boolean.boolean,
+        landlord_id: Landlord.all.sample.id,
+        rent_per_month: Faker::Number.number(digits: 4),
+        time_from_campus_walking: Faker::Number.number(digits: 2),
+        time_from_campus_driving: Faker::Number.number(digits: 2),
+        has_onstreet_parking: Faker::Boolean.boolean,
+        has_garage_parking: Faker::Boolean.boolean,
+        number_of_rooms: Faker::Number.number(digits: 1),
+        number_of_bathrooms: Faker::Number.number(digits: 1),
+        in_unit_laundry: Faker::Boolean.boolean,
+        is_pet_allowed: Faker::Boolean.boolean,
+        is_utilities_included: Faker::Boolean.boolean,
+        is_furnished: Faker::Boolean.boolean,
+        additional_info: Faker::Lorem.paragraph)
+
+
+    LeaseRelationship.create!(student_id: Student.all.sample.id,
+        property_id: Property.all.sample.id,
+        landlord_id: Landlord.all.sample.id,
+        lease_start_date: Faker::Date.between(from: '2014-09-23', to: '2014-09-25'),
+        lease_end_date: Faker::Date.between(from: '2014-09-23', to: '2014-09-25'),
+        paid_security_deposit: Faker::Boolean.boolean,
+        paid_last_month_deposit: Faker::Boolean.boolean
+        )
+
+    Review.create!(landlord_id: Landlord.all.sample.id,
+        student_id: Student.all.sample.id,
+        score: Faker::Number.number(digits: 1),
+        review: Faker::Lorem.paragraph)
+end 
+
+    
+
+
+
