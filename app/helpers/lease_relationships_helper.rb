@@ -1,0 +1,2 @@
+module LeaseRelationshipsHelper
+end

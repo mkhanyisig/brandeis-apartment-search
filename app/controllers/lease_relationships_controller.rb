@@ -1,0 +1,2 @@
+class LeaseRelationshipsController < ApplicationController
+end

@@ -10,26 +10,78 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_09_23_192519) do
+ActiveRecord::Schema[7.0].define(version: 2022_10_06_183338) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   create_table "landlords", force: :cascade do |t|
-    t.integer "landlord_id"
     t.string "name"
-    t.integer "property_id"
-    t.integer "review_overall"
+    t.string "email"
+    t.string "review_overall"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
+  create_table "lease_relationships", force: :cascade do |t|
+    t.bigint "student_id", null: false
+    t.bigint "property_id", null: false
+    t.bigint "landlord_id", null: false
+    t.date "lease_start_date"
+    t.date "lease_end_date"
+    t.boolean "paid_security_deposit"
+    t.boolean "paid_last_month_deposit"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["landlord_id"], name: "index_lease_relationships_on_landlord_id"
+    t.index ["property_id"], name: "index_lease_relationships_on_property_id"
+    t.index ["student_id"], name: "index_lease_relationships_on_student_id"
+  end
+
+  create_table "properties", force: :cascade do |t|
+    t.boolean "is_graduate_allowed"
+    t.boolean "is_undergrad_allowed"
+    t.bigint "landlord_id", null: false
+    t.integer "rent_per_month"
+    t.integer "time_from_campus_walking"
+    t.integer "time_from_campus_driving"
+    t.boolean "has_onstreet_parking"
+    t.boolean "has_garage_parking"
+    t.integer "number_of_rooms"
+    t.integer "number_of_bathrooms"
+    t.boolean "in_unit_laundry"
+    t.boolean "is_pet_allowed"
+    t.boolean "is_utilities_included"
+    t.boolean "is_furnished"
+    t.text "additional_info"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["landlord_id"], name: "index_properties_on_landlord_id"
+  end
+
+  create_table "reviews", force: :cascade do |t|
+    t.bigint "landlord_id", null: false
+    t.bigint "student_id", null: false
+    t.integer "score"
+    t.text "review"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["landlord_id"], name: "index_reviews_on_landlord_id"
+    t.index ["student_id"], name: "index_reviews_on_student_id"
+  end
+
   create_table "students", force: :cascade do |t|
-    t.integer "student_id"
     t.string "name"
     t.integer "budget"
+    t.string "email"
     t.string "class_standing"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "lease_relationships", "landlords"
+  add_foreign_key "lease_relationships", "properties"
+  add_foreign_key "lease_relationships", "students"
+  add_foreign_key "properties", "landlords"
+  add_foreign_key "reviews", "landlords"
+  add_foreign_key "reviews", "students"
 end
