@@ -39,9 +39,5 @@ class LandlordsController < ApplicationController
         redirect_to landlords_url, :notice => "Successfully destroyed landlord."
     end
     end
-    
-    # Path: brandeis_apartment_search\app\models\landlord.rb
-    class Landlord < ActiveRecord::Base
-    has_many :apartments
-    has_many :reviews, :through => :apartments
+end 
 end
