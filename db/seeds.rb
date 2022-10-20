@@ -23,6 +23,7 @@ for a in 1..100 do
 
     Property.create!(is_graduate_allowed: Faker::Boolean.boolean,
         is_undergrad_allowed: Faker::Boolean.boolean,
+        address: Faker::Address.full_address,
         landlord_id: Landlord.all.sample.id,
         rent_per_month: Faker::Number.number(digits: 4),
         time_from_campus_walking: Faker::Number.number(digits: 2),

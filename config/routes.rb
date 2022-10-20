@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
-  get 'static_pages/listings-student'
-  get 'static_pages/property-overview'
+  get "/property_listings", to: "properties#index"
   resources :lease_relationships
   resources :reviews
   resources :properties
