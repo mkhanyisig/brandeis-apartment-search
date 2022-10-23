@@ -51,6 +51,8 @@ for a in 1..100 do
         student_id: Student.all.sample.id,
         score: Faker::Number.number(digits: 1),
         review: Faker::Lorem.paragraph)
+    
+    Wishlist.create!(student_id: Student.all.sample.id,property_id: Property.all.sample.id)
 end 
 
     
