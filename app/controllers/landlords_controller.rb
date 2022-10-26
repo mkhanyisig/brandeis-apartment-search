@@ -38,6 +38,5 @@ class LandlordsController < ApplicationController
         @landlord.destroy
         redirect_to landlords_url, :notice => "Successfully destroyed landlord."
     end
-    end
-end 
+    
 end
