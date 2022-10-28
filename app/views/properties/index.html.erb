@@ -1,28 +1,5 @@
-<div class = "lol">
 <h1>Current Listings</h1>
-<div class="dropdown">
-    <button onclick = "myScript()" class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">Filters</button>
-    <form id = "form" class = "hide" style="display: none">
-        <label for = "minPrice">Minumum Price</label><br>
-        <input type = "text" id = "minPrice" name = "minPrice"><br>
-        <label for = "maxPrice">Maximum Price</label><br>
-        <input type = "text" id = "maxPrice" name = "maxPrice"><br>
-        <label for = "minRooms">Minimum Rooms</label><br>
-        <input type = "text" id = "minRooms" name = "minRooms"><br>
-        <label for = "maxRooms">Maximum Rooms</label><br>
-        <input type = "text" id = "maxRooms" name = "maxRooms"><br>
-        <label for = "minBathrooms">Minimum Bathrooms</label><br>
-        <input type = "text" id = "minBathrooms" name = "minBathrooms"><br>
-        <label for = "maxBathrooms">Maximum Bathrooms</label><br>
-        <input type = "text" id = "maxBathrooms" name = "maxBathrooms"><br>
-        <label for = "minDistance">Minimum Distance</label><br>
-        <input type = "text" id = "minDistance" name = "minDistance"><br>
-        <label for = "maxDistance">Maximum Distance</label><br>
-        <input type = "text" id = "maxDistance" name = "maxDistance"><br>
-        <input type = "submit" value = "Submit">
-        </div>
-    </form>
-</div>
+<button><%= link_to "Filter", property_path(@properties), class: "btn btn--primary" %></button>
 <% @properties.each do |property| %>
     <div class = "lol" >
     <p class = "pagination">
@@ -30,20 +7,11 @@
     <h3>Rent Per Month: <%= property.rent_per_month%></h3>
     <h3>Number of Rooms: <%= property.number_of_rooms %></h3>
     <h3>Number of Bathrooms: <%= property.number_of_bathrooms %></h3>
-    <button><%= link_to "Click Here To Learn More!", property_path(property) %></button>
+  <button><%= link_to "Details", property_path(property), class: "btn btn-primary" %> </button>
     </div>
 <% end %>
 </div>
-<script>
-function myScript() {
-    var x = document.getElementById("form");
-    if (x.style.display === "none") {
-        x.style.display = "block";
-    } else {
-        x.style.display = "none";
-    }
-}
-</script>
+
 
 
 

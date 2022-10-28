@@ -3,10 +3,22 @@ class PropertiesController < ApplicationController
         @properties = Property.all
     end
     
-    def show
+    def show()
         @property = Property.find(params[:id])
     end
+
+    def filter()
+        render :json => Property.filter(params[:minPrice], params[:maxPrice])
+        
+    end 
     
+    def details
+        @property = Property.find(params[:id])
+    end 
+
+    def do_search
+    end
+
     def new
         @property = Property.new
     end
@@ -38,4 +50,10 @@ class PropertiesController < ApplicationController
         @property.destroy
         redirect_to properties_path
     end
+
+    def filter
+        min_price = params[:property => :minPrice]
+        max_price = params[:property => :maxPrice]
+        @properties = Property.filter(minPrice, maxPrice)
+    end 
 end
