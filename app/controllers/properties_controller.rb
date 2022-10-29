@@ -1,6 +1,10 @@
 class PropertiesController < ApplicationController
-    def index
+    def index()
         @properties = Property.all
+    end
+
+    def results()
+        @properties = Property.where("rent_per_month < ? AND number_of_rooms < ? AND number_of_bathrooms < ?", params[:Max_Price], params[:Rooms], params[:Bathrooms])
     end
     
     def show()
@@ -9,7 +13,6 @@ class PropertiesController < ApplicationController
 
     def filter()
         render :json => Property.filter(params[:minPrice], params[:maxPrice])
-        
     end 
     
     def details
@@ -52,8 +55,6 @@ class PropertiesController < ApplicationController
     end
 
     def filter
-        min_price = params[:property => :minPrice]
-        max_price = params[:property => :maxPrice]
-        @properties = Property.filter(minPrice, maxPrice)
+        
     end 
 end

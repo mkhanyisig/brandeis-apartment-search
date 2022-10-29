@@ -5,7 +5,9 @@ Rails.application.routes.draw do
   resources :properties do
     collection do
       get "search"
-      post "do_search"
+      get "filter"
+      get "results"
+      post "results"
     end
 
 
