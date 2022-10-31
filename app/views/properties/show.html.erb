@@ -1,0 +1,28 @@
+<%# create page for a property information %>
+<p> Address: <%= @property.address %> </p>
+<p> Monthly Rent: $<%= @property.rent_per_month %> </p>
+<p> Number of Rooms: <%= @property.number_of_rooms %> </p>
+<p> Number of Bathrooms: <%= @property.number_of_bathrooms %> </p>
+<p> Distance From Campus Walking: <%= @property.time_from_campus_walking %> </p>
+<p> Distance From Campus Driving: <%= @property.time_from_campus_driving %> </p>
+<p> On Street Parking? <%= @property.has_onstreet_parking %> </p>
+<p> Has Garage Parking? <%= @property.has_garage_parking %> </p>
+<p> Has In Unit Laundry? <%= @property.in_unit_laundry %> </p>
+<p> Are Pets Allowed? <%= @property.is_pet_allowed %> </p>
+<p> Are Utilities Included? <%= @property.is_utilities_included %> </p>
+<p> Comes Furnished? <%= @property.is_furnished %> </p>
+<p> Additional Information: <%= @property.additional_info %> </p>
+<p> Landlord Name: <%= @property.landlord.name %> </p>
+<p> Contact Information </p>
+<p> Landlord Email: <%= @property.landlord.email %> </p>
+<p><%= Review.find_by(landlord_id: @property.landlord_id).review %> </p>
+<p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %> </p>
+
+
+
+
+
+
+
+
+

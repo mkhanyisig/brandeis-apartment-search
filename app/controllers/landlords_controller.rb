@@ -47,4 +47,10 @@ class LandlordsController < ApplicationController
         end
         render 'layouts/landlord_inquiry'
     end
+
+    def delete_inquiry
+        @wishlist = Wishlist.find(params[:wishlist_id])
+        @wishlist.update(is_interested: false)
+        redirect_to landlords_url, :notice => "Successfully deleted inquiry."
+    end
 end

@@ -3,7 +3,9 @@
 <% @wishlists.each do |wishlist| %>
     <div class = "lol" >
     <p class = "pagination">
-    <h3>property: <%= wishlist.property %></h3>
-    <h3>student: <%= wishlist.property %></h3>
+    <h3>property: <%= wishlist.property.address %></h3>
+    <h3>student: <%= get_student_by_id(wishlist.student_id).name %></h3>
+    <h3>student email: <%= get_student_by_id(wishlist.student_id).email %></h3>
+    <%= button_to "Delete Inquiry", delete_inquiry_path, params: {wishlist_id: wishlist.id},method: :post, class: "btn btn-danger" %>
     </div>
 <% end %>
