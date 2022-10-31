@@ -11,3 +11,15 @@ two:
   student: two
   score: 1
   review: MyText
+
+orange:
+  landlord: michael
+  student: one
+  score: 1
+  review: MyText
+
+tau_manifesto:
+  landlord: michael
+  student: two
+  score: 2
+  review: MyText

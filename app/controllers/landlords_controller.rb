@@ -38,5 +38,10 @@ class LandlordsController < ApplicationController
         @landlord.destroy
         redirect_to landlords_url, :notice => "Successfully destroyed landlord."
     end
+
+    def review
+        @landlord = Landlord.find(params[:id])
+        @reviews = @landlord.reviews.paginate(page: params[:page])
+    end
     
 end

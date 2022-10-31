@@ -1,6 +1,7 @@
 <% provide(:title, 'All reviews') %>
 <h1>All reviews</h1>
 
-<ul class="reviews">
+<ol class="reviews">
   <%= render @reviews %>
-</ul>
+</ol>
+<%= will_paginate @reviews %>

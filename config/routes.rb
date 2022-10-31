@@ -6,5 +6,5 @@ Rails.application.routes.draw do
   resources :students
   root 'application#hello'
 
-  get "/reviews/landlord", to: "reviews#landlord"
+  get "/landlord/reviews", to: "landlords#review"
 end
