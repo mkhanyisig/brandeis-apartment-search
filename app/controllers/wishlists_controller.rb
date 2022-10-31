@@ -1,2 +1,3 @@
 class WishlistsController < ApplicationController
+
 end

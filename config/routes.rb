@@ -8,4 +8,5 @@ Rails.application.routes.draw do
   root 'application#hello'
 
   get "/reviews/landlord", to: "reviews#landlord"
+  get "/inquiries", to: "landlords#inquiries"
 end

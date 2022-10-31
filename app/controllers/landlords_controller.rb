@@ -39,4 +39,12 @@ class LandlordsController < ApplicationController
         redirect_to landlords_url, :notice => "Successfully destroyed landlord."
     end
     
+    def inquiries
+        @properties = Property.where(landlord_id: params[:landlord_id])
+        @properties.each do |property|
+            @wishlists = Wishlist.where(property_id: property.id)
+            @wishlists = @wishlists.where(is_interested: true)
+        end
+        render 'layouts/landlord_inquiry'
+    end
 end

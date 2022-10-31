@@ -1,0 +1,9 @@
+<% provide(:title, 'All Inquiries') %>
+<h1>All Inquiries</h1>
+<% @wishlists.each do |wishlist| %>
+    <div class = "lol" >
+    <p class = "pagination">
+    <h3>property: <%= wishlist.property %></h3>
+    <h3>student: <%= wishlist.property %></h3>
+    </div>
+<% end %>
