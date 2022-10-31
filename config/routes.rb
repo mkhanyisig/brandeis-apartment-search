@@ -15,8 +15,10 @@ Rails.application.routes.draw do
       get "details"
     end
   end
-  resource :properties
+  resources :properties
   resources :landlords
   resources :students
   root 'application#hello'
+
+  get "/reviews/landlord", to: "reviews#landlord"
 end
