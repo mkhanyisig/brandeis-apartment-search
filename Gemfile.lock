@@ -179,7 +179,6 @@ GEM
       io-console (~> 0.5)
     rexml (3.2.5)
     rubyzip (2.3.2)
-<<<<<<< HEAD
     sass-rails (6.0.0)
       sassc-rails (~> 2.1, >= 2.1.1)
     sassc (2.4.0)
@@ -190,10 +189,8 @@ GEM
       sprockets (> 3.0)
       sprockets-rails
       tilt
-=======
     sassc (2.4.0)
       ffi (~> 1.9)
->>>>>>> 872273d0dd942cee23c0fc84566c038f44d29592
     selenium-webdriver (4.4.0)
       childprocess (>= 0.5, < 5.0)
       rexml (~> 3.2, >= 3.2.5)
