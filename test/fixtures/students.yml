@@ -1,13 +1,6 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  name: MyString
-  budget: 1
-  email: MyString
-  class_standing: MyString
-
-two:
-  name: MyString
-  budget: 1
-  email: MyString
-  class_standing: MyString
+student:
+  name: John
+  email: JohnLervandal@brandeis.edu
+  class_standing: Senior
