@@ -5,5 +5,18 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
         get properties_url
         assert_response :success
     end
+
+    test "should get filter" do 
+        get filter_properties_url
+        assert_response :success
+    end
+
+    test "should get results" do
+        get results_properties_url
+        assert_response :success
+    end
+    
+
+
  
 end
