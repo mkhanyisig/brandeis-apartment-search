@@ -15,8 +15,5 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
         get results_properties_url
         assert_response :success
     end
-    
 
-
- 
 end
