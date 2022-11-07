@@ -72,7 +72,6 @@ ActiveRecord::Schema[7.0].define(version: 2022_10_28_185123) do
 
   create_table "students", force: :cascade do |t|
     t.string "name"
-    t.integer "budget"
     t.string "email"
     t.string "class_standing"
     t.datetime "created_at", null: false
