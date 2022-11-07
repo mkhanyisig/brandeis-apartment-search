@@ -22,6 +22,7 @@ for a in 1..100 do
 
     Property.create!(is_graduate_allowed: Faker::Boolean.boolean,
         is_undergrad_allowed: Faker::Boolean.boolean,
+        max_occupancy: Faker::Number.within(range: 1..6),
         address: Faker::Address.full_address,
         landlord_id: Landlord.all.sample.id,
         rent_per_month: Faker::Number.within(range: 1000..5000),
