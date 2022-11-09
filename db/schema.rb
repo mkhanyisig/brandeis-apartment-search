@@ -39,6 +39,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_10_28_185123) do
 
   create_table "properties", force: :cascade do |t|
     t.boolean "is_graduate_allowed"
+    t.integer "max_occupancy"
     t.string "address"
     t.boolean "is_undergrad_allowed"
     t.bigint "landlord_id", null: false
