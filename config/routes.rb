@@ -17,11 +17,14 @@ Rails.application.routes.draw do
     end
   end
   resources :properties
-  resources :landlords
+  resources :landlords do
+    collection do
+      get "inquiries"
+    end
+  end
   resources :students
   root 'application#hello'
 
   get "/reviews/landlord", to: "reviews#landlord"
-  get "/inquiries", to: "landlords#inquiries"
-  post "/delete_inquiry", to: "landlords#delete_inquiry", as: "delete_inquiry"
+  post "/landlord_delete_inquiry", to: "landlords#delete_inquiry", as: "delete_inquiry"
 end
