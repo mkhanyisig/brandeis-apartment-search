@@ -8,3 +8,4 @@ lease:
   lease_end_date: <%= 1.day.ago %>
   paid_security_deposit: true
   paid_last_month_deposit: true
+

@@ -25,6 +25,7 @@ Rails.application.routes.draw do
   resources :students
   root "properties#index"
 
+  get "/landlord/reviews", to: "landlords#review"
   get "/reviews/landlord", to: "reviews#landlord"
   post "/landlord_delete_inquiry", to: "landlords#delete_inquiry", as: "delete_inquiry"
 end

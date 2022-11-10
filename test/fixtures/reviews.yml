@@ -7,3 +7,14 @@ review:
   updated_at: <%= 1.day.ago %>
   student: student 
   landlord: john 
+orange:
+  landlord: michael
+  student: one
+  score: 1
+  review: MyText
+
+tau_manifesto:
+  landlord: michael
+  student: two
+  score: 2
+  review: MyText
