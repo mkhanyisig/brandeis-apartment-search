@@ -19,7 +19,7 @@ Rails.application.routes.draw do
   resources :properties
   resources :landlords
   resources :students
-  root 'application#hello'
+  root "properties#index"
 
   get "/reviews/landlord", to: "reviews#landlord"
   get "/inquiries", to: "landlords#inquiries"
