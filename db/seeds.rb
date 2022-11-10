@@ -12,25 +12,26 @@ class_standing = ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"]
 for a in 1..100 do
     cur =  rand(0..4)
     Student.create!(name: Faker::Name.name,
-    budget: Faker::Number.number(digits: 4), 
     email: Faker::Internet.email, 
     class_standing: class_standing[cur])
 
 
     Landlord.create!(name: Faker::Name.name,
-        review_overall: Faker::Number.number(digits: 1), 
+        review_overall: Faker::Number.within(range: 1..5), 
         email: Faker::Internet.email)
 
     Property.create!(is_graduate_allowed: Faker::Boolean.boolean,
         is_undergrad_allowed: Faker::Boolean.boolean,
+        max_occupancy: Faker::Number.within(range: 1..6),
+        address: Faker::Address.full_address,
         landlord_id: Landlord.all.sample.id,
-        rent_per_month: Faker::Number.number(digits: 4),
-        time_from_campus_walking: Faker::Number.number(digits: 2),
-        time_from_campus_driving: Faker::Number.number(digits: 2),
+        rent_per_month: Faker::Number.within(range: 1000..5000),
+        time_from_campus_walking: Faker::Number.within(range: 1..30),
+        time_from_campus_driving: Faker::Number.within(range: 1..15),
         has_onstreet_parking: Faker::Boolean.boolean,
         has_garage_parking: Faker::Boolean.boolean,
-        number_of_rooms: Faker::Number.number(digits: 1),
-        number_of_bathrooms: Faker::Number.number(digits: 1),
+        number_of_rooms: Faker::Number.within(range: 1..6),
+        number_of_bathrooms: Faker::Number.within(range: 1..5),
         in_unit_laundry: Faker::Boolean.boolean,
         is_pet_allowed: Faker::Boolean.boolean,
         is_utilities_included: Faker::Boolean.boolean,
@@ -49,8 +50,10 @@ for a in 1..100 do
 
     Review.create!(landlord_id: Landlord.all.sample.id,
         student_id: Student.all.sample.id,
-        score: Faker::Number.number(digits: 1),
+        score: Faker::Number.within(range: 1..5),
         review: Faker::Lorem.paragraph)
+    
+    Wishlist.create!(student_id: Student.all.sample.id,property_id: Property.all.sample.id, is_interested:Faker::Boolean.boolean(true_ratio: 0.5))
 end 
 
     
