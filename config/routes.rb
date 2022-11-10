@@ -24,6 +24,14 @@ Rails.application.routes.draw do
   end
   resources :students
   resources :homepage
+
+  get "signup", to: "users#new"
+  get "login", to: "sessions#new"
+  post "login", to: "sessions#create"
+  delete "logout", to: "sessions#destroy"
+  get "logout", to: "sessions#destroy"
+  resources :users, except: [:new]
+
   root 'homepage#index'
 
   get "/landlord/reviews", to: "landlords#review"

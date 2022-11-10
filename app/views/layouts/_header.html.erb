@@ -4,10 +4,21 @@
     <nav>
       <img class="rounded-circle article-img" height="50" src="https://www.brandeis.edu/brand/images/visual-identity.jpg" id="img">
       <ul class="nav navbar-nav navbar-right">
-        <li><a class="headingstext" href="/login" >login</a></li>
-        <li><a class="headingstext" href="/signup" >Sign Up</a></li>
-        <li><a class="headingstext" href="/about" >About</a></li>
+        <% if !logged_in? %>
+              <li><a class="headingstext" href="/login" >login</a></li>
+              <li><a class="headingstext" href="/signup" >Sign Up</a></li>
+              <li><a class="headingstext" href="/about" >About</a></li>
+        <% else %>
+              <li><a class="headingstext" href="/logout" >logout</a></li>
+              <li><a class="headingstext" href="/about" >About</a></li>
+        <% end %>
       </ul>
     </nav>
   </div>
 </header>
+
+<style>
+  .navbar {
+      background: #165a72;
+  }
+</style>
