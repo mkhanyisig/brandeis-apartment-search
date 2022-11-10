@@ -10,7 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_11_10_225041) do
+
+ActiveRecord::Schema[7.0].define(version: 2022_11_10_101242) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -39,6 +40,8 @@ ActiveRecord::Schema[7.0].define(version: 2022_11_10_225041) do
 
   create_table "properties", force: :cascade do |t|
     t.boolean "is_graduate_allowed"
+    t.integer "max_occupancy"
+    t.string "address"
     t.boolean "is_undergrad_allowed"
     t.bigint "landlord_id", null: false
     t.integer "rent_per_month"
@@ -71,7 +74,6 @@ ActiveRecord::Schema[7.0].define(version: 2022_11_10_225041) do
 
   create_table "students", force: :cascade do |t|
     t.string "name"
-    t.integer "budget"
     t.string "email"
     t.string "class_standing"
     t.datetime "created_at", null: false
@@ -80,6 +82,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_11_10_225041) do
 
   create_table "users", force: :cascade do |t|
     t.string "username"
+    t.string "email"
     t.string "password_digest"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
