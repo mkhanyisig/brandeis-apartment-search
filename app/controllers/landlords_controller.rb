@@ -1,2 +1,61 @@
 class LandlordsController < ApplicationController
+    def index
+        @landlords = Landlord.all
+    end
+    
+    def show
+        @landlord = Landlord.find(params[:id])
+    end
+    
+    def new
+        @landlord = Landlord.new
+    end
+    
+    def create
+        @landlord = Landlord.new(params[:landlord])
+        if @landlord.save
+        redirect_to @landlord, :notice => "Successfully created landlord."
+        else
+        render :action => 'new'
+        end
+    end
+    
+    def edit
+        @landlord = Landlord.find(params[:id])
+    end
+    
+    def update
+        @landlord = Landlord.find(params[:id])
+        if @landlord.update_attributes(params[:landlord])
+        redirect_to @landlord, :notice  => "Successfully updated landlord."
+        else
+        render :action => 'edit'
+        end
+    end
+    
+    def destroy
+        @landlord = Landlord.find(params[:id])
+        @landlord.destroy
+        redirect_to landlords_url, :notice => "Successfully destroyed landlord."
+    end
+
+    def review
+        @landlord = Landlord.find(params[:id])
+        @reviews = @landlord.reviews.paginate(page: params[:page])
+    end
+    
+    def inquiries
+        @properties = Property.where(landlord_id: params[:landlord_id])
+        @properties.each do |property|
+            @wishlists = Wishlist.where(property_id: property.id)
+            @wishlists = @wishlists.where(is_interested: true)
+        end
+        render 'layouts/landlord_inquiry'
+    end
+
+    def delete_inquiry
+        @wishlist = Wishlist.find(params[:wishlist_id])
+        @wishlist.update(is_interested: false)
+        redirect_to landlords_url, :notice => "Successfully deleted inquiry."
+    end
 end

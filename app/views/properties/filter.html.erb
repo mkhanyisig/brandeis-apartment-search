@@ -1,0 +1,19 @@
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+<%= form_with url: '/properties/results', method: :get do |f| %>
+    <%= f.label :Max_Price %>
+    <%= f.text_field :Max_Price %>
+
+    <%= f.label :Rooms %>
+    <%= f.text_field :Rooms %>
+
+    <%= f.label :Bathrooms %>
+    <%= f.text_field :Bathrooms %>
+    <%= f.submit 'Filter'%>
+<% end %>

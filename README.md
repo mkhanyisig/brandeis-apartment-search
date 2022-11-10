@@ -1,25 +1,77 @@
-Product: Brandeis Apartment Search
-Summary: Brandeis Apartment Search is a two-sided platform where both landlords can post their listing to specifcally Brandeis students and Brandeis students can find housing near campus. For many students finding off campus housing can be very diffcult with mutliple different websites and facebook groups as well as potentially scammers and lack of information on landlords. We want to create a centralized platform safe for Brandeis students with verfied housing as well as landlord reviews so people can see what they're getting into<br/>
-<br/>
-Features: Postings, Search + Filtering(Price, Bedrooms, Bathrooms, In-Laundry Unit, Distance to Campus, etc), Log-In/Sign-Up, WishList, (CRM) - Tenant & Landlord Dashboard. Landlord Reviews (Rate My Professor for landlords).<br/>
+### Brandeis Apartment Search
+
+Summary: Brandeis Apartment Search is a two-sided platform where both landlords can post their listing to specifcally Brandeis students and Brandeis students can find housing near campus. For many students finding off campus housing can be very diffcult with mutliple different websites and facebook groups as well as potentially scammers and lack of information on landlords. We want to create a centralized platform safe for Brandeis students with verfied housing as well as landlord reviews so people can see what they're getting into.
+
+Features: Postings Properties, Filtering(Price, Bedrooms, Bathrooms, In-Laundry Unit, Distance to Campus, etc), Log-In/Sign-Up, WishList, (CRM) - Tenant & Landlord Dashboard. Landlord Reviews (Rate My Professor for landlords).
 
 Trello Link: https://trello.com/b/9N1LRoab/brandeis-apartment-search
 
-GitHub Link: https://github.com/JiafanHe/brandeis_apartment_search
-
 Heroku Link: https://blooming-waters-59803.herokuapp.com/
 
-Team Distribution:<br/>
-Jiafan & Yunbin - Backend + Database<br/>
-Mkhayisi+John - Flexible<br/>
-<br/>
-Schema So Far:<br/>
-Landlord -> Name, Properties, Reviews<br/>
-Student -> Name, Class Standing, One Property, Budget, WishList<br/>
-Property -> Price, Distance From Campus, # of Rooms, # of Bathrooms, In-Unit Laundry<br/>
-Reviews -> Landlord Name, Scores From Past Tenant, Overall Score From All Tenants<br/>
+URLS/Routes: 
+/properties
+/properties/filter
+/landlords/inquiries
+/signup
+/login
+/landlords/inquiries?landlord_id=1
+/reviews/?landlord_id=1
+/static_pages/about
 
-Rails, I hate you so, Give me an A so I can be happy :) - John<br/>
-hello from yunbin<br/>
-Hello, this is Jiafan!<br/>
-Hello this is Mkhanyisi!<br/>
+
+
+**Database Schema**
+
+**Landlord Table**
+Name Email Review_Overall
+
+**Property Table** 
+is_graduate_allowed address is_undergrad_allowed landlord_id; reference rent_per_month time_from_campus_walking time_from_campus_driving has_onstreet_parking has_garage_parking number_of_rooms number_of_bathrooms in_unit_laundry is_utilities_included is_furnished additional_info
+
+**Review Table**
+landlord_id; reference student_id; reference score review
+
+**Students Table** 
+name 
+email 
+class_standing
+
+**Lease_Relationship** Table student_id; reference property_id; reference landlord_id; reference lease_start_date lease_end_date paid_security_deposit paid_last_month_deposit
+
+**Wishlist Table**
+student_id; reference 
+property_id; reference
+
+**User Table**
+username
+email
+password_digest
+
+**Planned Views**
+
+Property Listing Property Page Property Tracker(Not Implemented) View Inquiries (Landlord) Landlord (Add/Remove Property) Sign Up/Login Page HomePage About Page
+
+**Gems**
+gem "will_paginate",           "3.3.1"
+will_paginate provides a simple API for performing paginated queries with Active Record, DataMapper and Sequel, and includes helpers for rendering pagination links in Rails, Sinatra and Merb web apps.
+
+gem "bootstrap-will_paginate", "1.0.0"
+Hooks into will_paginate to format the html to match Twitter Bootstrap styling.
+
+gem 'kaminari'
+Kaminari is a Scope & Engine based, clean, powerful, agnostic, customizable and sophisticated paginator for Rails 4+
+
+gem 'devise'
+Flexible authentication solution for Rails with Warden
+
+gem "minitest",                 "5.15.0"
+minitest provides a complete suite of testing facilities supporting TDD, BDD, mocking, and benchmarking.
+
+gem "minitest-reporters",       "1.5.0"
+Death to haphazard monkey-patching! Extend Minitest through simple hooks.
+
+**How To Run Test**
+```
+rail test
+rails test system
+```

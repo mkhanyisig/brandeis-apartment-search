@@ -2,6 +2,8 @@ class CreateProperties < ActiveRecord::Migration[7.0]
   def change
     create_table :properties do |t|
       t.boolean :is_graduate_allowed
+      t.integer :max_occupancy
+      t.string :address
       t.boolean :is_undergrad_allowed
       t.references :landlord, null: false, foreign_key: true
       t.integer :rent_per_month

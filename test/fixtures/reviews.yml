@@ -1,13 +1,21 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  landlord: one
-  student: one
+review:
+  score: 5
+  review: My landlord is the best
+  created_at: <%= 1.day.ago %>
+  updated_at: <%= 1.day.ago %>
+  student: student 
+  landlord: john 
+
+orange:
+  landlord: michael
+  student: student
   score: 1
   review: MyText
 
-two:
-  landlord: two
-  student: two
-  score: 1
+tau_manifesto:
+  landlord: michael
+  student: student
+  score: 2
   review: MyText
