@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Rails.application.routes.draw do
   resources :wishlists
   resources :lease_relationships
@@ -31,6 +32,8 @@ Rails.application.routes.draw do
   delete "logout", to: "sessions#destroy"
   get "logout", to: "sessions#destroy"
   resources :users, except: [:new]
+  get 'static_pages/about'
+
 
   root 'homepage#index'
 
