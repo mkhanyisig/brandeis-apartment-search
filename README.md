@@ -8,7 +8,17 @@ Trello Link: https://trello.com/b/9N1LRoab/brandeis-apartment-search
 
 Heroku Link: https://blooming-waters-59803.herokuapp.com/
 
-URLS/Routes: get "signup", to: "users#new" get "login", to: "sessions#new" post "login", to: "sessions#create" delete "logout", to: "sessions#destroy" resources :users, except: [:new] resources :lease_relationships resources :reviews resources :properties do collection do get "search" get "filter" get "results" post "results" end member do get "details" end end resources :properties resources :landlords resources :students resource: wishlist get "/landlord/reviews", to: "landlords#review" get "/inquiries", to: "landlords#inquiries" post "/delete_inquiry", to: "landlords#delete_inquiry", as: "delete_inquiry"
+URLS/Routes: 
+/properties
+/properties/filter
+/landlords/inquiries
+/signup
+/login
+/landlords/inquiries?landlord_id=1
+/reviews/?landlord_id=1
+/static_pages/about
+
+
 
 **Database Schema**
 
@@ -27,6 +37,15 @@ email
 class_standing
 
 **Lease_Relationship** Table student_id; reference property_id; reference landlord_id; reference lease_start_date lease_end_date paid_security_deposit paid_last_month_deposit
+
+**Wishlist Table**
+student_id; reference 
+property_id; reference
+
+**User Table**
+username
+email
+password_digest
 
 **Planned Views**
 

@@ -11,6 +11,7 @@ class SessionsController < ApplicationController
       flash[:warning] = "Invalid Username or Password. Please try again"
     end
   end
+  
 
   def destroy
     session[:user_id] = nil

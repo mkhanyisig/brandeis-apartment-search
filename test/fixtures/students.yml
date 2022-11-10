@@ -4,3 +4,8 @@ student:
   name: John
   email: JohnLervandal@brandeis.edu
   class_standing: Senior
+
+one:
+  name: John
+  email: test@gmail.com
+  class_standing: Senior
