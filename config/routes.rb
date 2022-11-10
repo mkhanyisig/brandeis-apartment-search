@@ -23,7 +23,8 @@ Rails.application.routes.draw do
     end
   end
   resources :students
-  root "properties#index"
+  resources :homepage
+  root 'homepage#index'
 
   get "/landlord/reviews", to: "landlords#review"
   get "/reviews/landlord", to: "reviews#landlord"
