@@ -6,8 +6,8 @@ class UsersController < ApplicationController
     def create
         @user = User.new(user_params)
         if @user.save
-          flash[:notice] = "User created."
-          redirect_to root_path
+          flash[:info] = "User account created. Welcome "+@user.username+" ! "
+          redirect_to "/homepage"
         else
           flash[:danger] = "Please provide all required 'New User' fields to Sign up"
           redirect_to "/signup"

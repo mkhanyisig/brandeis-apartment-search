@@ -41,6 +41,7 @@ Rails.application.routes.draw do
   root 'homepage#index'
 
   get "/landlord/reviews", to: "landlords#review"
+  get "inquiries", to: "landlords#inquiries"
   get "/reviews/landlord", to: "reviews#landlord"
   post "/landlord_delete_inquiry", to: "landlords#delete_inquiry", as: "landlord_delete_inquiry"
   post "/student_delete_inquiry", to: "students#delete_inquiry", as: "student_delete_inquiry"
