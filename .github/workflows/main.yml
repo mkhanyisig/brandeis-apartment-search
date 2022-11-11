@@ -39,12 +39,4 @@ jobs:
           RAILS_ENV: test
           DISABLE_SPRING: 1
         run: bundle exec rails test
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: heroku/heroku-deploy@v1
-        with:
-          heroku_api_key: ${7f0cd394-4c9e-4614-a10b-ea477447c776}
-          heroku_app_name: "brandeis-apartment-search"
-          heroku_email: "JohnLervandal@brandeis.edu"
+

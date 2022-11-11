@@ -9,7 +9,7 @@
 require "faker"
 
 class_standing = ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"]
-for a in 1..100 do
+for a in 1..200 do
     cur =  rand(0..4)
     Student.create!(name: Faker::Name.name,
     email: Faker::Internet.email, 
