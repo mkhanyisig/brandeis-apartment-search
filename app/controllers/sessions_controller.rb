@@ -5,7 +5,7 @@ class SessionsController < ApplicationController
       session[:user_id] = user.id
 
       redirect_to root_path # homepage once merged to dev
-      flash[:success] = "Logged in successfully."
+      flash[:success] = "Logged in successfully.   Welcome "+user.username+" !!"
     else
       redirect_to "/login"
       flash[:warning] = "Invalid Username or Password. Please try again"
