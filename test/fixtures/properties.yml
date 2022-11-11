@@ -7,7 +7,7 @@ first_property:
   time_from_campus_walking: 10
   time_from_campus_driving: 5
   has_onstreet_parking: true
-  has_garage_parking: falseS
+  has_garage_parking: false
   in_unit_laundry: true
   number_of_rooms: 3
   number_of_bathrooms: 2

@@ -1,0 +1,11 @@
+<% provide(:title, 'All Inquiries') %>
+<h1>My wishlist</h1>
+<% @wishlists.each do |wishlist| %>
+    <div class = "lol" >
+    <p class = "pagination">
+    <h3>property: <%= wishlist.property.address %></h3>
+    <h3>landlord: <%= get_landlord_by_id(wishlist).name %></h3>
+    <h3>landlord email: <%= get_landlord_by_id(wishlist).email %></h3>
+    <%= button_to "Delete Inquiry", student_delete_inquiry_path, params: {wishlist_id: wishlist.id},method: :post, class: "btn btn-danger" %>
+    </div>
+<% end %>

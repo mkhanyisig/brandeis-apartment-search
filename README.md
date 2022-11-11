@@ -33,7 +33,23 @@ class_standing
 Property Listing Property Page Property Tracker(Not Implemented) View Inquiries (Landlord) Landlord (Add/Remove Property) Sign Up/Login Page HomePage About Page
 
 **Gems**
-Pagination
+gem "will_paginate",           "3.3.1"
+will_paginate provides a simple API for performing paginated queries with Active Record, DataMapper and Sequel, and includes helpers for rendering pagination links in Rails, Sinatra and Merb web apps.
+
+gem "bootstrap-will_paginate", "1.0.0"
+Hooks into will_paginate to format the html to match Twitter Bootstrap styling.
+
+gem 'kaminari'
+Kaminari is a Scope & Engine based, clean, powerful, agnostic, customizable and sophisticated paginator for Rails 4+
+
+gem 'devise'
+Flexible authentication solution for Rails with Warden
+
+gem "minitest",                 "5.15.0"
+minitest provides a complete suite of testing facilities supporting TDD, BDD, mocking, and benchmarking.
+
+gem "minitest-reporters",       "1.5.0"
+Death to haphazard monkey-patching! Extend Minitest through simple hooks.
 
 **How To Run Test**
 ```

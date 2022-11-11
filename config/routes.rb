@@ -22,9 +22,26 @@ Rails.application.routes.draw do
       get "inquiries"
     end
   end
-  resources :students
-  root 'application#hello'
+  resources :students do
+    collection do
+      get "inquiries"
+    end
+  end
+  resources :homepage
 
+  get "signup", to: "users#new"
+  get "login", to: "sessions#new"
+  post "login", to: "sessions#create"
+  delete "logout", to: "sessions#destroy"
+  get "logout", to: "sessions#destroy"
+  resources :users, except: [:new]
+  get 'static_pages/about'
+
+
+  root 'homepage#index'
+
+  get "/landlord/reviews", to: "landlords#review"
   get "/reviews/landlord", to: "reviews#landlord"
-  post "/landlord_delete_inquiry", to: "landlords#delete_inquiry", as: "delete_inquiry"
+  post "/landlord_delete_inquiry", to: "landlords#delete_inquiry", as: "landlord_delete_inquiry"
+  post "/student_delete_inquiry", to: "students#delete_inquiry", as: "student_delete_inquiry"
 end
