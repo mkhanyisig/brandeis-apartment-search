@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-    validates :username, presence: true
-    validates :password, presence: true
-    has_secure_password
+  belongs_to :student, optional: true
+  belongs_to :landlord, optional: true
+  has_secure_password
 end
