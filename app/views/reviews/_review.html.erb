@@ -1,5 +1,5 @@
 <li>
-   <p>Student: <%= review.student_id%></p>
+   <p>Student: <%= Student.find(review.student_id).name%></p>
    <p>Score: <%= review.score%></p>
    <p>Review: <%= review.review%></p>
    <p>Created at: <%= review.created_at%></p>
