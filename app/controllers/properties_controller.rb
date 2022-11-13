@@ -9,6 +9,8 @@ class PropertiesController < ApplicationController
     
     def show()
         @property = Property.find(params[:id])
+        landlord = @property.landlord
+        @average_score = landlord.reviews.average(:score).round(1)
     end
 
 

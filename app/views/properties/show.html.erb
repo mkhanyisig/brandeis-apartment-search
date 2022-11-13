@@ -20,7 +20,7 @@
 <p> Contact Information </p>
 <p> Landlord Email: <%= @property.landlord.email %> </p>
 <p><%= Review.find_by(landlord_id: @property.landlord_id).review %> </p>
-<p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %> </p>
+<p>Overall Score: <%= @average_score %> </p>
 
 <button><%= link_to "Back", :back %></button>
 
