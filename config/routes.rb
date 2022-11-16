@@ -8,6 +8,7 @@ Rails.application.routes.draw do
       get "search"
       get "filter"
       get "create"
+      get "list"
       get "results"
       post "results"
     end
@@ -34,9 +35,9 @@ Rails.application.routes.draw do
 
 
   root 'homepage#index'
-
   get "/landlord/reviews", to: "landlords#review"
-  get "/properties/list" => "properties#list"
+  get "/properties/update", to: "properties#update"
+  get "/properties/list", to: "properties#list"
   get "inquiries", to: "landlords#inquiries"
   get "/reviews/landlord", to: "reviews#landlord"
   post "/landlord_delete_inquiry", to: "landlords#delete_inquiry", as: "delete_inquiry"

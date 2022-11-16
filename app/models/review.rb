@@ -1,6 +1,6 @@
 class Review < ApplicationRecord
-  belongs_to :landlord
-  belongs_to :student
+  belongs_to :landlord, dependent: :destroy
+  belongs_to :student, dependent: :destroy
   default_scope -> { order(created_at: :desc) }
   validates :landlord_id, presence: true
   validates :student_id, presence: true

@@ -97,12 +97,12 @@ ActiveRecord::Schema[7.0].define(version: 2022_11_10_101242) do
     t.index ["student_id"], name: "index_wishlists_on_student_id"
   end
 
-  add_foreign_key "lease_relationships", "landlords"
-  add_foreign_key "lease_relationships", "properties"
-  add_foreign_key "lease_relationships", "students"
-  add_foreign_key "properties", "landlords"
-  add_foreign_key "reviews", "landlords"
-  add_foreign_key "reviews", "students"
-  add_foreign_key "wishlists", "properties"
-  add_foreign_key "wishlists", "students"
+  add_foreign_key "lease_relationships", "landlords", column: "landlord_id", on_delete: :cascade
+  add_foreign_key "lease_relationships", "properties", column: "property_id", on_delete: :cascade
+  add_foreign_key "lease_relationships", "students", column: "student_id", on_delete: :cascade
+  add_foreign_key "properties", "landlords", column: "landlord_id", on_delete: :cascade
+  add_foreign_key "reviews", "landlords", column: "landlord_id", on_delete: :cascade
+  add_foreign_key "reviews", "students", column: "student_id",  on_delete: :cascade
+  add_foreign_key "wishlists", "properties", on_delete: :cascade
+  add_foreign_key "wishlists", "students", on_delete: :cascade
 end

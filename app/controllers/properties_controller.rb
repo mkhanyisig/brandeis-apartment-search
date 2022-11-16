@@ -13,7 +13,8 @@ class PropertiesController < ApplicationController
     end
 
     def list
-        @properties = Property.find(params[:landlord_id])
+        @landlord = Landlord.find(params[:landlord_id])
+        @properties = @landlord.properties
     end 
 
     def new
@@ -34,21 +35,26 @@ class PropertiesController < ApplicationController
     end 
     
     def edit
-        @property = Property.find(params[:id])
+        respond_to do |format|
+        if @property.edit(property_params)
+            format.html { redirect_to @property, notice: 'Property was successfully updated.' }
+            format.json { render :show, status: :ok, location: @property }
+        else
+            format.html { render :edit }
+            format.json { render json: @property.errors, status: :unprocessable_entity }
+        end
+    end
     end
     
     def update
-        @property = Property.find(params[:id])
-        if @property.update(property_params)
-        redirect_to @property
-        else
-        render 'edit'
-        end
+        
     end
     
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
+        puts("Property deleted")
+        flash[:success] = "Property deleted"
         redirect_to properties_path
     end
 
