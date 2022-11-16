@@ -25,6 +25,7 @@ Rails.application.routes.draw do
   resources :students do
     collection do
       get "inquiries"
+      get "filter"
     end
   end
   resources :homepage
