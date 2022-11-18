@@ -8,12 +8,46 @@
 
 <%= form_with url: '/properties/results', method: :get do |f| %>
     <%= f.label :Max_Price %>
-    <%= f.text_field :Max_Price %>
+    <%= f.number_field :Max_Price %><br>
 
     <%= f.label :Rooms %>
-    <%= f.text_field :Rooms %>
+    <%= f.number_field :Rooms %><br>
 
     <%= f.label :Bathrooms %>
-    <%= f.text_field :Bathrooms %>
+    <%= f.number_field :Bathrooms %><br>
+
+    <%= f.label :max_occupancy %>
+    <%= f.number_field :max_occupancy %><br>
+
+    <%= f.label :time_from_campus_walking %>
+    <%= f.number_field :time_from_campus_walking %><br>
+
+    <%= f.label :time_from_campus_driving %>
+    <%= f.number_field :time_from_campus_driving %><br>
+
+    <%= f.label :has_onstreet_parking %>
+    <%= f.text_field :has_onstreet_parking %><br>
+
+    <%= f.label :has_garage_parking %>
+    <%= f.text_field :has_garage_parking %><br>
+
+    <%= f.label :is_undergrad_allowed %>
+    <%= f.text_field :is_undergrad_allowed %><br>
+
+    <%= f.label :is_graduate_allowed %>
+    <%= f.text_field :is_graduate_allowed %><br>
+
+    <%= f.label :is_furnished %>
+    <%= f.text_field :is_furnished %><br>
+
+    <%= f.label :is_pet_allowed %>
+    <%= f.text_field :is_pet_allowed %><br>
+
+    <%= f.label :is_utilities_included %> 
+    <%= f.text_field :is_utilities_included %><br>
+
+    <%= f.label :in_unit_laundry%>
+    <%= f.text_field :in_unit_laundry %><br>
+
     <%= f.submit 'Filter'%>
 <% end %>

@@ -7,8 +7,8 @@ Rails.application.routes.draw do
     collection do
       get "search"
       get "filter"
-      get "create"
       get "list"
+      post "new"
       get "results"
       post "results"
     end
