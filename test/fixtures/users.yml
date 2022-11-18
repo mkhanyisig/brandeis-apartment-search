@@ -5,13 +5,5 @@ one:
   password_digest: MyString
   email: MyString
   is_student: false
-  student: one
-  landlord: one
-
-two:
-  username: MyString
-  password_digest: MyString
-  email: MyString
-  is_student: false
-  student: two
-  landlord: two
+  student: student
+  landlord: john
