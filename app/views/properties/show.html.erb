@@ -22,7 +22,9 @@
 <p> Landlord Email: <%= @property.landlord.email %> </p>
 <p><%= Review.find_by(landlord_id: @property.landlord_id).review %> </p>
 <p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %> </p>
-
+<% if @property.image.attached? %>
+    <%= image_tag @property.image %>
+<% end %>
 <button><%= link_to "Back", :back %></button>
 
 

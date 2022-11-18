@@ -10,6 +10,9 @@
 <% @properties.each do |property| %>
     <div class = "lol" >
     <p class = "pagination">
+     <% if property.image.attached? %>
+        <%= image_tag property.image %>
+    <% end %>
     <h3>Address: <%= property.address %></h3>
     <h3>Max Occupancy: <%= property.max_occupancy %></h3>
     <h3>Monthly Rent: $<%= property.rent_per_month %></h3>
