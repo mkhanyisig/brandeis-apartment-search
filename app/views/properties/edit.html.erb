@@ -1,0 +1,44 @@
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<%= form_with(model: @property) do |form| %>
+  <%= form.label :address %>
+  <%= form.text_field :address %> <br>
+  <%= form.label :max_occupancy %>
+  <%= form.text_field :max_occupancy %> <br>
+  <%= form.label :rent_per_month %>
+  <%= form.text_field :rent_per_month %> <br>
+  <%= form.label :number_of_rooms %>
+  <%= form.text_field :number_of_rooms %> <br>
+  <%= form.label :number_of_bathrooms %>
+  <%= form.text_field :number_of_bathrooms %> <br>
+  <%= form.label :time_from_campus_walking %>
+  <%= form.text_field :time_from_campus_walking %> <br>
+  <%= form.label :time_from_campus_driving %>
+  <%= form.text_field :time_from_campus_driving %> <br>
+  <%= form.label :has_onstreet_parking %>
+  <%= form.text_field :has_onstreet_parking %> <br>
+  <%= form.label :has_garage_parking %>
+  <%= form.text_field :has_garage_parking %> <br>
+  <%= form.label :is_undergrad_allowed %>
+  <%= form.text_field :is_undergrad_allowed %> <br>
+  <%= form.label :is_graduate_allowed %>
+  <%= form.text_field :is_graduate_allowed %> <br>
+  <%= form.label :is_furnished %>
+  <%= form.text_field :is_furnished %> <br>
+  <%= form.label :is_pet_allowed %>
+  <%= form.text_field :is_pet_allowed %> <br>
+  <%= form.label :is_utilities_included %>
+  <%= form.text_field :is_utilities_included %> <br>
+  <%= form.label :additional_info %>
+  <%= form.text_field :additional_info %> <br>
+
+  <%= form.submit%>
+<% end %>

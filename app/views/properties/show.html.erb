@@ -4,6 +4,7 @@
 <br>
 
 <p> Address: <%= @property.address %> </p>
+<p> Max Occupancy: <%= @property.max_occupancy %> </p>
 <p> Monthly Rent: $<%= @property.rent_per_month %> </p>
 <p> Number of Rooms: <%= @property.number_of_rooms %> </p>
 <p> Number of Bathrooms: <%= @property.number_of_bathrooms %> </p>
@@ -23,6 +24,7 @@
 <p>Overall Score: <%= @average_score %> </p>
 
 <button><%= link_to "Back", :back %></button>
+
 
 
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_10_28_185123) do
+ActiveRecord::Schema[7.0].define(version: 2022_11_12_145106) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -79,6 +79,19 @@ ActiveRecord::Schema[7.0].define(version: 2022_10_28_185123) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "username"
+    t.string "password_digest"
+    t.string "email"
+    t.boolean "is_student"
+    t.bigint "student_id"
+    t.bigint "landlord_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["landlord_id"], name: "index_users_on_landlord_id"
+    t.index ["student_id"], name: "index_users_on_student_id"
+  end
+
   create_table "wishlists", force: :cascade do |t|
     t.bigint "property_id", null: false
     t.bigint "student_id", null: false
@@ -95,6 +108,8 @@ ActiveRecord::Schema[7.0].define(version: 2022_10_28_185123) do
   add_foreign_key "properties", "landlords"
   add_foreign_key "reviews", "landlords"
   add_foreign_key "reviews", "students"
+  add_foreign_key "users", "landlords"
+  add_foreign_key "users", "students"
   add_foreign_key "wishlists", "properties"
   add_foreign_key "wishlists", "students"
 end
