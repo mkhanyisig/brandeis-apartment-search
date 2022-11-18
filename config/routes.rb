@@ -7,11 +7,11 @@ Rails.application.routes.draw do
     collection do
       get "search"
       get "filter"
+      get "list"
+      post "new"
       get "results"
       post "results"
     end
-
-
     member do
       get "details"
     end
@@ -40,8 +40,9 @@ Rails.application.routes.draw do
 
 
   root 'homepage#index'
-
   get "/landlord/reviews", to: "landlords#review"
+  get "/properties/update", to: "properties#update"
+  get "/properties/list", to: "properties#list"
   get "inquiries", to: "landlords#inquiries"
   get "/reviews/landlord", to: "reviews#landlord"
   post "/landlord_delete_inquiry", to: "landlords#delete_inquiry", as: "landlord_delete_inquiry"
