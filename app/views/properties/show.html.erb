@@ -25,7 +25,13 @@
 <% if @property.image.attached? %>
     <%= image_tag @property.image %>
 <% end %>
-<button><%= link_to "Back", "" %></button>
+
+<% if @user.is_student %>
+    <button><%= link_to "Back", "/properties" %></button>
+<% else %>
+    <button><%= link_to "Back", "/properties/list" %></button>
+<% end %>
+
 
 
 

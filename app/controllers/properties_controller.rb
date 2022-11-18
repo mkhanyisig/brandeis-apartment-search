@@ -25,6 +25,7 @@ class PropertiesController < ApplicationController
     
     def show
         @property = Property.find(params[:id])
+        @user = User.find_by(id: session[:user_id])
     end
 
     def list
