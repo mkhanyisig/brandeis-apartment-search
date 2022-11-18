@@ -2,9 +2,11 @@ class PropertiesController < ApplicationController
     #before_action :set_property, only: %i[:show, :destroy]
     def index
         @properties = Property.all
+        @user = User.find_by(id: session[:user_id])
     end
 
     def results
+        @user = User.find_by(id: session[:user_id])
         @properties = Property.where("rent_per_month <= ?", "#{params[:Max_Price]}")
         @properties = @properties.where("number_of_rooms <= ?", "#{params[:Rooms]}")
         @properties = @properties.where("number_of_bathrooms <= ?", "#{params[:Bathrooms]}")
@@ -26,20 +28,29 @@ class PropertiesController < ApplicationController
     end
 
     def list
-        @landlord = Landlord.find(params[:landlord_id])
-        @properties = @landlord.properties
+        @user = User.find_by(id: session[:user_id])
+        if !@user.is_student
+            @landlord = Landlord.find_by(id: @user.landlord_id)
+        end 
+        @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
     end 
 
     def new
         @property = Property.new
+        @user = User.find_by(id: session[:user_id])
     end
     
     def create
+        @user = User.find_by(id: session[:user_id])
+        if !@user.is_student
+            @landlord = Landlord.find_by(id: @user.landlord_id)
+        end 
         @property = Property.new(property_params)
+        @property.landlord_id = @landlord.id
         respond_to do |format|
             if @property.save
-                format.html { redirect_to @property, notice: 'Property was successfully created.' }
-                format.json { render :show, status: :created, location: @property }
+                format.html { redirect_to "/properties/list", notice: 'Property was successfully created.' }
+                format.json { render :list, status: :created, location: @property }
             else
                 format.html { render :create }
                 format.json { render json: @property.errors, status: :unprocessable_entity }
@@ -55,8 +66,8 @@ class PropertiesController < ApplicationController
         @property = Property.find(params[:id])
         respond_to do |format|
         if @property.update(property_params_update)
-            format.html { redirect_to @property, notice: 'Property was successfully updated.' }
-            format.json { render :show, status: :ok, location: @property }
+            format.html { redirect_to "/properties/list", notice: 'Property was successfully updated.' }
+            format.json { render :edit, status: :ok, location: @property }
         else
             format.html { render :edit }
             format.json { render json: @property.errors, status: :unprocessable_entity }
@@ -69,8 +80,12 @@ class PropertiesController < ApplicationController
         @property.destroy
         puts("Property deleted")
         flash[:success] = "Property deleted"
-        redirect_to "/properties"
+        redirect_to "/properties/list"
     end
+
+    def filter
+        @user = User.find_by(id: session[:user_id])
+    end 
 
     private 
 #

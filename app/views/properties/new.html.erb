@@ -8,9 +8,7 @@
 <br>
 <br>
 <br>
-<%= form_with url: '/properties', method: :post do |f| %>
-    <%= f.label :landlord_id %>
-    <%= f.number_field :landlord_id %> <br>
+<%= form_with url: '/properties/', method: :post do |f| %>
     <%= f.label :address %>
     <%= f.text_field :address %> <br>
     <%= f.label :max_occupancy %>
