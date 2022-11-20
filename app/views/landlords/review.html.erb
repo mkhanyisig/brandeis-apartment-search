@@ -1,7 +1,23 @@
 <% provide(:title, 'All reviews') %>
-<h1>All reviews</h1>
+<h1 class="title">All reviews</h1>
 
-<ol class="reviews">
-  <%= render @reviews %>
-</ol>
-<%= will_paginate @reviews %>
+<div class="dropdown">
+  <button>Sort by</button>
+  <div class="dropdown-content">
+    <%= link_to "Score: High to Low", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "scoreHL")%>
+    <%= link_to "Score: Low to High", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "scoreLH")%>
+    <%= link_to "Date: Most Recent", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "dateHL")%>
+    <%= link_to "Date: Least Recent", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "dateLH")%>
+  </div>
+</div>
+
+<hr>
+
+<div class="page-container">
+  <div class="row">
+      <div class="list list-row block">
+            <%= render @reviews %>
+      </div>
+      <%= will_paginate @reviews %>
+  </div>
+</div>

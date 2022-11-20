@@ -20,8 +20,8 @@
 <p> Landlord Name: <%= @property.landlord.name %> </p>
 <p> Contact Information </p>
 <p> Landlord Email: <%= @property.landlord.email %> </p>
-<%# <p><%= Review.find_by(landlord_id: @property.landlord_id).review %>
-<%# <p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %>
+<p><%= Review.find_by(landlord_id: @property.landlord_id).review %>
+<p>Overall Score: <%= @average_score %> </p>
 <% if @property.image.attached? %>
     <%= image_tag @property.image %>
 <% end %>
