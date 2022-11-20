@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-  def new
+    def new
         @user= User.new
     end
 
@@ -14,6 +14,9 @@ class UsersController < ApplicationController
         end
         if @user.save
           flash[:notice] = "User created."
+          reset_session
+          session[:user_id] = @user.id
+
           redirect_to root_path
         else
           flash[:danger] = "Please provide all required 'New User' fields to Sign up"

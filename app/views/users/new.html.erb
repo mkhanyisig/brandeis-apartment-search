@@ -7,7 +7,7 @@
   <%= render "layouts/flash" %>
   <div class="col-md-6 col-md-offset-3">
       <%= form_with(model: @user,local: true) do |f| %>
-      
+
       <div class="form-group">
         <%= f.radio_button :is_student, true %> student<br />
         <%= f.radio_button :is_student, false %> landlord<br />

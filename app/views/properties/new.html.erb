@@ -8,9 +8,7 @@
 <br>
 <br>
 <br>
-<%= form_with url: '/properties', method: :post do |f| %>
-    <%= f.label :landlord_id %>
-    <%= f.number_field :landlord_id %> <br>
+<%= form_with url: '/properties/', method: :post do |f| %>
     <%= f.label :address %>
     <%= f.text_field :address %> <br>
     <%= f.label :max_occupancy %>
@@ -43,6 +41,8 @@
     <%= f.text_field :is_utilities_included %> <br>
     <%= f.label :additional_info %>
     <%= f.text_field :additional_info %> <br>
+    <%= f.label "Photo of Property" %>
+    <%= f.file_field :image %> <br>
 
 
     <%= f.submit 'Create'%>

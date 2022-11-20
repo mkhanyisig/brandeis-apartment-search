@@ -20,10 +20,18 @@
 <p> Landlord Name: <%= @property.landlord.name %> </p>
 <p> Contact Information </p>
 <p> Landlord Email: <%= @property.landlord.email %> </p>
-<p><%= Review.find_by(landlord_id: @property.landlord_id).review %> </p>
-<p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %> </p>
+<%# <p><%= Review.find_by(landlord_id: @property.landlord_id).review %>
+<%# <p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %>
+<% if @property.image.attached? %>
+    <%= image_tag @property.image %>
+<% end %>
 
-<button><%= link_to "Back", :back %></button>
+<% if @user.is_student %>
+    <button><%= link_to "Back", "/properties" %></button>
+<% else %>
+    <button><%= link_to "Back", "/properties/list" %></button>
+<% end %>
+
 
 
 
