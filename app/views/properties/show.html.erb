@@ -2,8 +2,12 @@
 <br>
 <br>
 <br>
+<% if @property.image.attached? %>
+    <%= image_tag @property.image, class: "image" %>
+<% end %>
 
-<p> Address: <%= @property.address %> </p>
+<p> Address <p>
+<p> <%= @property.address %> </p>
 <p> Max Occupancy: <%= @property.max_occupancy %> </p>
 <p> Monthly Rent: $<%= @property.rent_per_month %> </p>
 <p> Number of Rooms: <%= @property.number_of_rooms %> </p>
@@ -22,14 +26,11 @@
 <p> Landlord Email: <%= @property.landlord.email %> </p>
 <%# <p><%= Review.find_by(landlord_id: @property.landlord_id).review %>
 <%# <p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %>
-<% if @property.image.attached? %>
-    <%= image_tag @property.image %>
-<% end %>
 
 <% if @user.is_student %>
-    <button><%= link_to "Back", "/properties" %></button>
+    <%= link_to "Back", "/properties", class: "btn btn-info" %>
 <% else %>
-    <button><%= link_to "Back", "/properties/list" %></button>
+    <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
 <% end %>
 
 

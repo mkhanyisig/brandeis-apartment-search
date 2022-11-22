@@ -67,6 +67,8 @@ ActiveRecord::Schema[7.0].define(version: 2022_11_18_160604) do
 
   create_table "properties", force: :cascade do |t|
     t.boolean "is_graduate_allowed"
+    t.integer "max_occupancy"
+    t.string "address"
     t.boolean "is_undergrad_allowed"
     t.bigint "landlord_id", null: false
     t.integer "rent_per_month"
@@ -99,7 +101,6 @@ ActiveRecord::Schema[7.0].define(version: 2022_11_18_160604) do
 
   create_table "students", force: :cascade do |t|
     t.string "name"
-    t.integer "budget"
     t.string "email"
     t.string "class_standing"
     t.datetime "created_at", null: false
