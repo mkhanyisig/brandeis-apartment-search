@@ -1,0 +1,14 @@
+{
+  "entrypoints": {
+    "review": {
+      "js": [
+        "/packs/js/review-288b7343abb8e5cbafe9.js"
+      ],
+      "js.map": [
+        "/packs/js/review-288b7343abb8e5cbafe9.js.map"
+      ]
+    }
+  },
+  "review.js": "/packs/js/review-288b7343abb8e5cbafe9.js",
+  "review.js.map": "/packs/js/review-288b7343abb8e5cbafe9.js.map"
+}
