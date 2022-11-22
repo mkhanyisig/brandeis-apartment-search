@@ -38,7 +38,6 @@ for a in 1..200 do
         is_furnished: Faker::Boolean.boolean,
         additional_info: Faker::Lorem.paragraph)
 
-
     LeaseRelationship.create!(student_id: Student.all.sample.id,
         property_id: Property.all.sample.id,
         landlord_id: Landlord.all.sample.id,

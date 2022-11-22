@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-    def new
+  def new
         @user= User.new
     end
 
@@ -33,4 +33,3 @@ class UsersController < ApplicationController
         params.require(:user).permit(:username, :email, :password, :password_confirmation, :is_student)
     end
 
-end

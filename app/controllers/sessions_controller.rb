@@ -5,7 +5,7 @@ class SessionsController < ApplicationController
       reset_session
       session[:user_id] = user.id # log in
 
-      redirect_to root_path # homepage once merged to dev
+      
       flash[:success] = "Logged in successfully.   Welcome "+user.username+" !!"
     else
       redirect_to "/login"
@@ -21,6 +21,7 @@ class SessionsController < ApplicationController
   end
 
   def new
+    @user = User.find_by(id: session[:user_id])
   end
 
 

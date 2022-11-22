@@ -1,15 +1,19 @@
 class PropertiesController < ApplicationController
     #before_action :set_property, only: %i[:show, :destroy]
     def index
-        @properties = Property.all
+        cur_user
+        @properties = Property.paginate(:page => params[:page], :per_page => 10)
+    end
+
+    def cur_user 
         @user = User.find_by(id: session[:user_id])
     end
 
     def results
-        @user = User.find_by(id: session[:user_id])
-        @properties = Property.where("rent_per_month <= ?", "#{params[:Max_Price]}")
-        @properties = @properties.where("number_of_rooms <= ?", "#{params[:Rooms]}")
-        @properties = @properties.where("number_of_bathrooms <= ?", "#{params[:Bathrooms]}")
+        cur_user
+        @properties = Property.where("rent_per_month <= ?", "#{params[:rent_per_month]}")
+        @properties = @properties.where("number_of_rooms <= ?", "#{params[:number_of_rooms]}")
+        @properties = @properties.where("number_of_bathrooms <= ?", "#{params[:number_of_bathrooms]}")
         @properties = @properties.where("max_occupancy <= ?", "#{params[:max_occupancy]}")
         @properties = @properties.where("is_undergrad_allowed = ?", "#{params[:is_undergrad_allowed]}")
         @properties = @properties.where("is_graduate_allowed = ?", "#{params[:is_graduate_allowed]}")
@@ -24,12 +28,14 @@ class PropertiesController < ApplicationController
     end
     
     def show
+        cur_user
         @property = Property.find(params[:id])
-        @user = User.find_by(id: session[:user_id])
+        landlord = @property.landlord
+        @average_score = landlord.reviews.average(:score).round(1)
     end
 
     def list
-        @user = User.find_by(id: session[:user_id])
+        cur_user
         if !@user.is_student
             @landlord = Landlord.find_by(id: @user.landlord_id)
         end 
@@ -37,12 +43,12 @@ class PropertiesController < ApplicationController
     end 
 
     def new
+        cur_user
         @property = Property.new
-        @user = User.find_by(id: session[:user_id])
     end
     
     def create
-        @user = User.find_by(id: session[:user_id])
+        cur_user
         if !@user.is_student
             @landlord = Landlord.find_by(id: @user.landlord_id)
         end 
@@ -60,10 +66,12 @@ class PropertiesController < ApplicationController
     end 
     
     def edit
+        cur_user
         @property = Property.find(params[:id])
     end
     
     def update
+        cur_user
         @property = Property.find(params[:id])
         respond_to do |format|
         if @property.update(property_params_update)
@@ -79,13 +87,12 @@ class PropertiesController < ApplicationController
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
-        puts("Property deleted")
         flash[:success] = "Property deleted"
         redirect_to "/properties/list"
     end
 
     def filter
-        @user = User.find_by(id: session[:user_id])
+        cur_user
     end 
 
     private 
