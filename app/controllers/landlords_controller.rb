@@ -1,5 +1,5 @@
 class LandlordsController < ApplicationController
-    before_action :check_accessibility, only: [:inquiries, :delete_inquiry, :profile]
+    before_action :check_accessibility_landlord, only: [:inquiries, :delete_inquiry, :profile]
     def index
         @landlords = Landlord.all
     end
