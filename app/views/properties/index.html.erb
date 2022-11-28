@@ -1,6 +1,6 @@
 <br>
 <br>
-<h1>Current Listings</h1>
+<h1>Available Apartments</h1>
 <button><%= link_to "Filter", "/properties/filter" %></button>
 <% @properties.each do |property| %>
     <div class = "lol" >
@@ -10,6 +10,7 @@
     <h3>Number of Rooms: <%= property.number_of_rooms %></h3>
     <h3>Number of Bathrooms: <%= property.number_of_bathrooms %></h3>
   <button><%= link_to "Details", property_path(property) %> </button>
+  <%= button_to "Add to Wishlist", action: :add_to_wishlist, params: {property_id: property.id},method: :post, class: "btn btn-danger" %>
     </div>
 <% end %>
 </div>

@@ -1,5 +1,8 @@
 class PropertiesController < ApplicationController
+    include ApplicationHelper
     #before_action :set_property, only: %i[:show, :destroy]
+    before_action :check_accessibility_landlord, only: [:create]
+    before_action :check_accessibility_student, only: [:add_to_wishlist]
     def index
         @properties = Property.all
     end
@@ -64,6 +67,19 @@ class PropertiesController < ApplicationController
     end
     end
     
+    def add_to_wishlist
+        @wishlist = Wishlist.new(property_id: params[:property_id])
+        @wishlist.student_id = @user.student_id
+        @wishlist.is_interested = true
+        if @wishlist.save
+            redirect_to '/students/inquiries'
+            flash[:success] = "Property added to wishlist"
+        else
+            redirect_to '/students/inquiries'
+            flash[:danger] = "Property already added to wishlist"
+        end
+    end
+
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
@@ -73,7 +89,7 @@ class PropertiesController < ApplicationController
     end
 
     private 
-#
+
     def property_params
         params.permit(:address, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
@@ -81,5 +97,7 @@ class PropertiesController < ApplicationController
     def property_params_update
         params.require(:property).permit(:address, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
+
+
 
 end

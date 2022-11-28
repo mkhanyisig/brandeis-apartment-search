@@ -11,6 +11,7 @@ Rails.application.routes.draw do
       post "new"
       get "results"
       post "results"
+      post "add_to_wishlist", as: "wishlist_add"
     end
     member do
       get "details"

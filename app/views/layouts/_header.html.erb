@@ -11,6 +11,11 @@
         <% else %>
               <li><a class="headingstext" href="/logout" >Logout</a></li>
               <li><a class="headingstext" href="/static_pages/about" >About</a></li>
+              <% if is_student? %>
+                <li><a class="headingstext" href="/students/inquiries" >WishList</a></li>
+              <% else %>
+                <li><a class="headingstext" href="/landlord/inquiries" >Inquiries</a></li>
+              <% end %>
         <% end %>
       </ul>
     </nav>

@@ -53,7 +53,7 @@ for a in 1..200 do
         score: Faker::Number.within(range: 1..5),
         review: Faker::Lorem.paragraph)
     
-    Wishlist.create!(student_id: Student.all.sample.id,property_id: Property.all.sample.id, is_interested:Faker::Boolean.boolean(true_ratio: 0.9))
+    #Wishlist.create!(student_id: Student.all.sample.id,property_id: Property.all.sample.id, is_interested:Faker::Boolean.boolean(true_ratio: 0.9))
 end 
 
     

@@ -5,7 +5,7 @@ class SessionsController < ApplicationController
       reset_session
       session[:user_id] = user.id
 
-      redirect_to root_path # homepage once merged to dev
+      redirect_to '/properties'
       flash[:success] = "Logged in successfully.   Welcome "+user.username+" !!"
     else
       redirect_to "/login"
