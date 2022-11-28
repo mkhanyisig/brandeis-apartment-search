@@ -16,7 +16,23 @@
               <% else %>
                 <li><a class="headingstext" href="/landlord/inquiries" >Inquiries</a></li>
               <% end %>
+              <% if !@user.is_student %>
+                  <div class = "dropdown">
+                    <button class="dropbtn">Manage</button>
+                    <div class="dropdown-content">
+                      <li><a class="headingstext" href="/properties/list" >Your Properties</a></li>
+                      <li><a class="headingstext" href="/properties/new" >Create New Property</a></li>
+                    </div>
+                  </div>
+                <% else %>
+                      <li><a class="headingstext" href="/properties" >Current Listings</a></li>
+                      <li><a class="headingstext" href="/properties/filter" >Filter</a></li>
+                <% end %>
         <% end %>
+        
+         
+
+
       </ul>
     </nav>
   </div>

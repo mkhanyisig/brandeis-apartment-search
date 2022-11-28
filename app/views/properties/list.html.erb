@@ -4,20 +4,22 @@
 <br>
 <br>
 <br>
+<%= render "layouts/flash" %>
  <button><%= link_to "Create New Property", "/properties/new" %></button>
 
 <h1>Your Properties</h1>
 <% @properties.each do |property| %>
     <div class = "lol" >
     <p class = "pagination">
+     <% if property.image.attached? %>
+        <%= image_tag property.image %>
+    <% end %>
     <h3>Address: <%= property.address %></h3>
     <h3>Max Occupancy: <%= property.max_occupancy %></h3>
     <h3>Monthly Rent: $<%= property.rent_per_month %></h3>
     <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-danger' %> 
     <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-primary' %>
-    <button><%= link_to "Details", property_path(property) %> </button>
-
-
+    <%= link_to "More Information", property_path(property), method: :show, class: "btn btn-info" %> 
     </div>
 <% end %>
 </div>

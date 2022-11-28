@@ -34,6 +34,7 @@ Rails.application.routes.draw do
   resources :homepage
 
   get "signup", to: "users#new"
+  post "signup", to: "users#create"
   get "login", to: "sessions#new"
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"
@@ -43,7 +44,7 @@ Rails.application.routes.draw do
 
 
   root 'homepage#index'
-  get "/landlord/reviews", to: "landlords#review"
+  get "/landlord/reviews", to: "landlords#review", as: "reviews_of_landlord"
   get "/properties/update", to: "properties#update"
   get "/properties/list", to: "properties#list"
   #get "inquiries", to: "landlords#inquiries"
