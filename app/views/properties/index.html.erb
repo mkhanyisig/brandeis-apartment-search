@@ -4,16 +4,17 @@
 <button><%= link_to "Filter", "/properties/filter" %></button>
 <% @properties.each do |property| %>
     <div class = "lol" >
-    <p class = "pagination">
     <h3>Address: <%= property.address %></h3>
     <h3>Rent Per Month: <%= property.rent_per_month%></h3>
     <h3>Number of Rooms: <%= property.number_of_rooms %></h3>
     <h3>Number of Bathrooms: <%= property.number_of_bathrooms %></h3>
-  <button><%= link_to "Details", property_path(property) %> </button>
+  <%= link_to "More Information", property_path(property, class: "btn btn-info") %>
   <%= button_to "Add to Wishlist", action: :add_to_wishlist, params: {property_id: property.id},method: :post, class: "btn btn-danger" %>
     </div>
 <% end %>
 </div>
+<%= will_paginate @properties %>
+
 
 
 

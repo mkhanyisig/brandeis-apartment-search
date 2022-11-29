@@ -1,6 +1,7 @@
 first_property:
   is_graduate_allowed: true
   address: 123 Main St
+  max_occupancy: 4
   is_undergrad_allowed: true
   landlord: john
   rent_per_month: 4000

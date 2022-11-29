@@ -4,13 +4,19 @@ class PropertiesController < ApplicationController
     before_action :check_accessibility_landlord, only: [:create]
     before_action :check_accessibility_student, only: [:add_to_wishlist]
     def index
-        @properties = Property.all
+        cur_user
+        @properties = Property.paginate(:page => params[:page], :per_page => 10)
+    end
+
+    def cur_user 
+        @user = User.find_by(id: session[:user_id])
     end
 
     def results
-        @properties = Property.where("rent_per_month <= ?", "#{params[:Max_Price]}")
-        @properties = @properties.where("number_of_rooms <= ?", "#{params[:Rooms]}")
-        @properties = @properties.where("number_of_bathrooms <= ?", "#{params[:Bathrooms]}")
+        cur_user
+        @properties = Property.where("rent_per_month <= ?", "#{params[:rent_per_month]}")
+        @properties = @properties.where("number_of_rooms <= ?", "#{params[:number_of_rooms]}")
+        @properties = @properties.where("number_of_bathrooms <= ?", "#{params[:number_of_bathrooms]}")
         @properties = @properties.where("max_occupancy <= ?", "#{params[:max_occupancy]}")
         @properties = @properties.where("is_undergrad_allowed = ?", "#{params[:is_undergrad_allowed]}")
         @properties = @properties.where("is_graduate_allowed = ?", "#{params[:is_graduate_allowed]}")
@@ -25,24 +31,36 @@ class PropertiesController < ApplicationController
     end
     
     def show
+        cur_user
         @property = Property.find(params[:id])
+        landlord = @property.landlord
+        @average_score = landlord.reviews.average(:score).round(1)
     end
 
     def list
-        @landlord = Landlord.find(params[:landlord_id])
-        @properties = @landlord.properties
+        cur_user
+        if !@user.is_student
+            @landlord = Landlord.find_by(id: @user.landlord_id)
+        end 
+        @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
     end 
 
     def new
+        cur_user
         @property = Property.new
     end
     
     def create
+        cur_user
+        if !@user.is_student
+            @landlord = Landlord.find_by(id: @user.landlord_id)
+        end 
         @property = Property.new(property_params)
+        @property.landlord_id = @landlord.id
         respond_to do |format|
             if @property.save
-                format.html { redirect_to @property, notice: 'Property was successfully created.' }
-                format.json { render :show, status: :created, location: @property }
+                format.html { redirect_to "/properties/list", notice: 'Property was successfully created.' }
+                format.json { render :list, status: :created, location: @property }
             else
                 format.html { render :create }
                 format.json { render json: @property.errors, status: :unprocessable_entity }
@@ -51,15 +69,17 @@ class PropertiesController < ApplicationController
     end 
     
     def edit
+        cur_user
         @property = Property.find(params[:id])
     end
     
     def update
+        cur_user
         @property = Property.find(params[:id])
         respond_to do |format|
         if @property.update(property_params_update)
-            format.html { redirect_to @property, notice: 'Property was successfully updated.' }
-            format.json { render :show, status: :ok, location: @property }
+            format.html { redirect_to "/properties/list", notice: 'Property was successfully updated.' }
+            format.json { render :edit, status: :ok, location: @property }
         else
             format.html { render :edit }
             format.json { render json: @property.errors, status: :unprocessable_entity }
@@ -83,19 +103,22 @@ class PropertiesController < ApplicationController
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
-        puts("Property deleted")
         flash[:success] = "Property deleted"
-        redirect_to "/properties"
+        redirect_to "/properties/list"
     end
+
+    def filter
+        cur_user
+    end 
 
     private 
 
     def property_params
-        params.permit(:address, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
+        params.permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
 
     def property_params_update
-        params.require(:property).permit(:address, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
+        params.require(:property).permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
 
 

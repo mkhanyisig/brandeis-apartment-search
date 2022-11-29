@@ -10,10 +10,13 @@ class UsersController < ApplicationController
           @user.student_id=student.id
         else
           landlord=Landlord.create(name: @user.username, email: @user.email)
-          @user.landlord_id=landlord.id
+          @user.landlord_id = landlord.id
         end
         if @user.save
           flash[:notice] = "User created."
+          reset_session
+          session[:user_id] = @user.id
+
           redirect_to root_path
         else
           flash[:danger] = "Please provide all required 'New User' fields to Sign up"
