@@ -1,0 +1,39 @@
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<% provide(:title, "Create a new review") %>
+<br>
+<br>
+<h1> Create a new review </h1>
+
+<div class = "container-fliud">
+    <div class = "row justidy-content-center">
+    <div class = "col-8">
+        <%= form_with url: '/reviews/', method: :post do |f| %>
+
+            <div class = "form-group">
+                <%= f.label :score, "Score" %><br>
+                <%= f.number_field :score %> <br>
+            </div>
+
+            <div class="form-group">
+                <%= f.label :review, "Review" %><br>
+                <%= f.text_field :review %> <br>
+            </div>
+
+
+            <%= hidden_field_tag  :landlord_id, @landlord_id %>
+            <%= hidden_field_tag  :student_id, @user.student_id %>
+
+
+            <div class ="form-group">
+                <%= f.submit 'Create', class: "btn btn-primary" %>
+            </div>
+            
+        <% end %>
+    </div>
+    </div>
+</div>
