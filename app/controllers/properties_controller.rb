@@ -99,6 +99,7 @@ class PropertiesController < ApplicationController
         else
             redirect_to '/students/inquiries'
             flash[:danger] = "Property already added to wishlist"
+            puts("Property already added to wishlist")
         end
     end
 
