@@ -1,4 +1,5 @@
 class LandlordsController < ApplicationController
+    before_action :check_accessibility_landlord, only: [:inquiries, :delete_inquiry, :profile]
     def index
         @landlords = Landlord.all
     end
@@ -56,17 +57,36 @@ class LandlordsController < ApplicationController
     end
     
     def inquiries
-        @properties = Property.where(landlord_id: params[:landlord_id])
+        @properties = Property.where(landlord_id: @user.landlord_id)
         @properties.each do |property|
             @wishlists = Wishlist.where(property_id: property.id)
             @wishlists = @wishlists.where(is_interested: true)
         end
-        render 'layouts/landlord_inquiry'
+        render 'landlords/inquiry'
     end
 
     def delete_inquiry
-        @wishlist = Wishlist.find(params[:wishlist_id])
+        @wishlist = Wishlist.find(landlord_id: @user.landlord_id)
         @wishlist.update(is_interested: false)
         redirect_to landlords_url, :notice => "Successfully deleted inquiry."
+    end
+
+    def check_accessibility
+        @user = User.find_by(id: session[:user_id])
+        if @user
+            if !@user.is_student
+                @landlord = Landlord.find_by(id: @user.id)
+            else
+                redirect_to "/login"
+                flash[:warning] = "You are not a landlord"
+            end
+        else
+            redirect_to "/login"
+            flash[:warning] = "You are not logged in"
+        end
+    end
+
+    def profile
+        render 'layouts/landlord_profile'
     end
 end

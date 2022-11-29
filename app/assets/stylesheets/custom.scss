@@ -498,3 +498,33 @@ a:link{
 
  text-decoration: none;
 }
+
+.form-group {
+  text-align: center;
+}
+
+.form-box {
+  margin: 2px;
+  padding: 1px;
+  border: 1px solid rgb(10, 10, 10);
+  border-style: solid;
+  width: 50%;
+  text-align: start
+}
+
+.image{
+  border-radius: 50%;
+  width: 400px;
+  height: 400px;
+  float: left;
+
+  padding: 0 20px 20px 0;
+}
+
+.left{
+  float: left;
+
+  padding: 0 20px 20px 0;
+}
+
+

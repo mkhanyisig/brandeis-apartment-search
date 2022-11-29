@@ -1,17 +1,15 @@
 class StudentsController < ApplicationController
-    before_action :check_accessibility, only: [:inquiries, :delete_inquiry, :filter]
+    include ApplicationHelper
+    before_action :check_accessibility_student, only: [:inquiries, :delete_inquiry, :filter, :profile]
     def inquiries
-        check_accessibility
-
         @wishlists = @wishlists.where(is_interested: true)
-
         render 'students/inquiries'
     end
 
     def delete_inquiry
         @wishlist = Wishlist.find(params[:wishlist_id])
         @wishlist.update(is_interested: false)
-        redirect_to students_url
+        redirect_to '/students/inquiries'
         flash[:success] = "You have deleted the inquiry"
     end
 
@@ -21,18 +19,10 @@ class StudentsController < ApplicationController
         render 'students/inquiries'
     end
 
-    def check_accessibility
-        @user = User.find_by(id: session[:user_id])
-        if @user
-            if @user.is_student
-                @wishlists = Wishlist.where(student_id: @user.id)
-            else
-                redirect_to "/login"
-                flash[:warning] = "You are not a student"
-            end
-        else
-            redirect_to "/login" 
-            flash[:warning] = "You are not logged in"
-        end
+
+
+    def profile
+        render 'students/profile'
     end
+
 end
