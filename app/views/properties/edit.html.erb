@@ -51,56 +51,61 @@
       
       <div class = "form-group">
           <%= f.label :has_garage_parking, "Garage Parking" %><br>
-          <%= f.select :has_garage_parking, options_for_select([["Yes", "Yes"], ["No", "No"]])%> <br>
+          <%= f.select :has_garage_parking, options_for_select([[" ", " "],["Yes", "Yes"], ["No", "No"]])%> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :has_onstreet_parking, "Street Parking" %><br>
-          <%= f.select :has_onstreet_parking, options_for_select([["Yes", "Yes"], ["No", "No"]]) %> <br>
+          <%= f.select :has_onstreet_parking, options_for_select([[" ", " "],["Yes", "Yes"], ["No", "No"]]) %> <br>
 
       </div>
 
       <div class = "form-group">
           <%= f.label :is_utilities_included, "Utilities Included" %><br>
-          <%= f.select :is_utilities_included, options_for_select([["Yes", "Yes"], ["No", "No"]])%> <br>
+          <%= f.select :is_utilities_included, options_for_select([" ", " "],[["Yes", "Yes"], ["No", "No"]])%> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_graduate_allowed, "Are Graduate Students Allowed?" %><br>
-          <%= f.select :is_graduate_allowed, options_for_select([["Yes", "Yes"], ["No", "No"]]) %> <br>
+          <%= f.select :is_graduate_allowed, options_for_select([[" ", " "],["Yes", "Yes"], ["No", "No"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_undergrad_allowed, "Are Undergraduate Students Allowed?" %><br>
-          <%= f.select :is_undergrad_allowed, options_for_select([["Yes", "Yes"], ["No", "No"]]) %> <br>
+          <%= f.select :is_undergrad_allowed, options_for_select([[" ", " "],["Yes", "Yes"], ["No", "No"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_pet_allowed, "Are Pets Allowed?" %><br>
-          <%= f.select :is_pet_allowed, options_for_select([["Yes", "Yes"], ["No", "No"]]) %> <br>
+          <%= f.select :is_pet_allowed, options_for_select([[" ", " "],["Yes", "Yes"], ["No", "No"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :in_unit_laundry, "In-Unit Laundry?"%><br>
-          <%= f.select :in_unit_laundry, options_for_select([["Yes", "Yes"], ["No", "No"]]) %> <br>
+          <%= f.select :in_unit_laundry, options_for_select([[" ", " "],["Yes", "Yes"], ["No", "No"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_furnished, "Comes Furnished?" %><br>
-          <%= f.select :is_furnished, options_for_select([["Yes", "Yes"], ["No", "No"]]) %> <br>
+          <%= f.select :is_furnished, options_for_select([[" ", " "],["Yes", "Yes"], ["No", "No"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :additional_info, "Description" %><br>
-          <%= f.select :additional_info, options_for_select([["Yes", "Yes"], ["No", "No"]])%> <br>
+            <%= f.text_area :additional_info %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :image, "Change Photo" %><br>
-          <%= f.file_field :image, style: "margin-left:870px" %> <br>
+          <%= f.file_field :image, style: "margin-left:700px" %> <br>
 
         <%= f.submit 'Edit', class: "btn btn-primary"%>
         <%= link_to "Go Back To Your Properties", "/properties/list", class: "btn btn-danger" %>
     <% end %>
 </div>
 </div>
+<br>
+<br>
+<br>
+<br>
+<br>

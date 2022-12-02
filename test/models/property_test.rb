@@ -94,6 +94,8 @@ class PropertyTest < ActiveSupport::TestCase
         assert @property.valid?
     end
 
+    
+
 
 
 

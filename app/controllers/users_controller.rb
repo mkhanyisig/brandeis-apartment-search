@@ -14,7 +14,12 @@ class UsersController < ApplicationController
     end
     if @user.save
       flash[:notice] = "User created."
-      redirect_to root_path
+      if @user.is_student
+        redirect_to '/properties'
+      else  
+        redirect_to '/properties/list'
+      end
+      
     else
       flash[:danger] = "Please provide all required 'New User' fields to Signup"
       redirect_to "/signup"

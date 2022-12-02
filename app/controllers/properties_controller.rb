@@ -14,20 +14,64 @@ class PropertiesController < ApplicationController
 
     def results
         cur_user
-        @properties = Property.where("rent_per_month <= ?", "#{params[:rent_per_month]}")
-        @properties = @properties.where("number_of_rooms <= ?", "#{params[:number_of_rooms]}")
-        @properties = @properties.where("number_of_bathrooms <= ?", "#{params[:number_of_bathrooms]}")
-        @properties = @properties.where("max_occupancy <= ?", "#{params[:max_occupancy]}")
-        @properties = @properties.where("is_undergrad_allowed = ?", "#{params[:is_undergrad_allowed]}")
-        @properties = @properties.where("is_graduate_allowed = ?", "#{params[:is_graduate_allowed]}")
-        @properties = @properties.where("time_from_campus_walking <= ?", "#{params[:time_from_campus_walking]}")
-        @properties = @properties.where("time_from_campus_driving <= ?", "#{params[:time_from_campus_driving]}")
-        @properties = @properties.where("has_garage_parking = ?", "#{params[:has_garage_parking]}")
-        @properties = @properties.where("has_onstreet_parking = ?", "#{params[:has_onstreet_parking]}")
-        @properties = @properties.where("in_unit_laundry = ?", "#{params[:in_unit_laundry]}")
-        @properties = @properties.where("is_pet_allowed = ?", "#{params[:is_pet_allowed]}")
-        @properties = @properties.where("is_utilities_included = ?", "#{params[:is_utilities_included]}")
-        @properties = @properties.where("is_furnished = ?", "#{params[:is_furnished]}")
+        @properties = Property.all
+        puts(@properties.size)
+        if params[:rent_per_month].present?
+            @properties = @properties.where("rent_per_month <= ?", params[:rent_per_month])
+        end
+
+        if params[:max_occupancy].present?
+            @properties = @properties.where("max_occupancy <= ?", params[:max_occupancy])
+
+        end
+        if params[:number_of_rooms].present?
+            @properties = @properties.where("number_of_rooms <= ?", params[:number_of_rooms])
+
+        end
+        if params[:number_of_bathrooms].present?
+            @properties = @properties.where("number_of_bathrooms <= ?", params[:number_of_bathrooms])
+
+        end
+        if params[:distance_from_campus_walking].present?
+            @properties = @properties.where("time_from_campus_walking <= ?", params[:time_from_campus_walking])
+
+        end
+        if params[:distance_from_campus_driving].present?
+            @properties = @properties.where("time_from_campus_driving <= ?", params[:time_from_campus_driving])
+        end
+
+        if params[:has_garage_parking].present?
+            @properties = @properties.where("has_garage_parking = ?", params[:has_garage_parking])
+
+        end
+        if params[:has_onstreet_parking].present?
+            @properties = @properties.where("has_onstreet_parking = ?", params[:has_onstreet_parking])
+
+        end
+        if params[:in_unit_laundry].present?
+            @properties = @properties.where("in_unit_laundry = ?", params[:in_unit_laundry])
+        end
+
+        if params[:is_pet_allowed].present?
+            @properties = @properties.where("is_pet_allowed = ?", params[:is_pet_allowed])
+        end
+
+        if params[:is_utilities_included].present?
+            @properties = @properties.where("is_utilities_included = ?", params[:is_utilities_included])
+        end
+
+        if params[:is_furnished].present?
+            @properties = @properties.where("is_furnished = ?", params[:is_furnished])
+        end
+
+        if params[:is_undergrad_allowed].present?
+            @properties = @properties.where("is_undergrad_allowed = ?", params[:is_undergrad_allowed])
+        end
+
+        if params[:is_graduate_allowed].present?
+            @properties = @properties.where("is_graduate_allowed = ?", params[:is_graduate_allowed])
+        end
+        
     end
     
     def show
@@ -61,7 +105,8 @@ class PropertiesController < ApplicationController
         @property.landlord_id = @landlord.id
         respond_to do |format|
             if @property.save
-                format.html { redirect_to "/properties/list", notice: 'Property was successfully created.' }
+                format.html { redirect_to "/properties/list" }
+                flash[:success] = "Property created"
                 format.json { render :list, status: :created, location: @property }
             else
                 format.html { render :create }
@@ -80,7 +125,8 @@ class PropertiesController < ApplicationController
         @property = Property.find(params[:id])
         respond_to do |format|
         if @property.update(property_params_update)
-            format.html { redirect_to "/properties/list", notice: 'Property was successfully updated.' }
+            format.html { redirect_to "/properties/list" }
+            flash[:alert] = "Property updated"
             format.json { render :edit, status: :ok, location: @property }
         else
             format.html { render :edit }
@@ -106,7 +152,7 @@ class PropertiesController < ApplicationController
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
-        flash[:success] = "Property deleted"
+        flash[:danger] = "Property deleted"
         redirect_to "/properties/list"
     end
 
