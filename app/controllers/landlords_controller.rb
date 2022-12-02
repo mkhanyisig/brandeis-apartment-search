@@ -42,7 +42,8 @@ class LandlordsController < ApplicationController
     end
 
     def review
-        @landlord = Landlord.find(params[:id])
+        @user = User.find_by(id: session[:user_id])
+        @landlord = Landlord.find(@user.landlord_id)
         sort_by = params[:sort_by]
         if not sort_by
             @reviews = @landlord.reviews.paginate(page: params[:page])

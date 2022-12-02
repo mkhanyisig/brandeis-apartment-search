@@ -11,12 +11,20 @@ class ReviewsController < ApplicationController
     @review = Review.new(review_params)
     respond_to do |format|
       if @review.save
-          format.html { redirect_to "/properties/list", notice: 'Review was successfully created.' }
+          format.html { redirect_to "/reviews", notice: 'Review was successfully created.' }
           format.json { render :list, status: :created, location: @review }
       else
           format.html { render :create }
           format.json { render json: @review.errors, status: :unprocessable_entity }
       end
+    end
+  end
+
+  def index
+    @user = User.find_by(id: session[:user_id])
+    if @user.is_student
+      @student = Student.find(@user.student_id)
+      @reviews = @student.reviews.paginate(page: params[:page])
     end
   end
 
