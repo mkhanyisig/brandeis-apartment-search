@@ -13,6 +13,7 @@ class UsersController < ApplicationController
       @user.landlord_id=landlord.id
     end
     if @user.save
+      UserMailer.welcome_email(@user).deliver_now
       flash[:notice] = "User created."
       if @user.is_student
         redirect_to '/properties'
