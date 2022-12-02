@@ -21,19 +21,24 @@
               <li><a class="headingstext" href="/students/inquiries" >WishList</a></li>
               <li><a class="headingstext" href="/properties" >Current Listing</a></li>
               <li><a class="headingstext" href="/static_pages/about" >About</a></li>
-              <li><a class="headingstext" href="/logout" >Logout</a></li>
-            <% else %>
-              <li><a class="headingstext" href="/landlords/inquiries" >Inquiries</a></li>
-              <li><a class="headingstext" href="/properties/list" >Your Properties</a></li>
-              <li><a class="headingstext" href="/properties/new" >Create New Property</a></li>
-              <li><a class="headingstext" href="/logout" >Logout</a></li>
-
-        <% end %>
-              <li class="divider"></li>
-              <li>
-              </li>
-            </ul>
-          </li>
+              <% if is_student? %>
+                <li><a class="headingstext" href="/students/inquiries" >WishList</a></li>
+              <% else %>
+                <li><a class="headingstext" href="/landlords/inquiries" >Inquiries</a></li>
+              <% end %>
+              <% if !@user.is_student %>
+                  <div class = "dropdown">
+                    <button class="dropbtn">Manage</button>
+                    <div class="dropdown-content">
+                      <li><a class="headingstext" href="/properties/list" >Your Properties</a></li>
+                      <li><a class="headingstext" href="/properties/new" >Create New Property</a></li>
+                      <li><a class="headingstext" href="/landlord/reviews" >My Reviews</a></li>
+                    </div>
+                  </div>
+                <% else %>
+                      <li><a class="headingstext" href="/properties" >Current Listings</a></li>
+                      <li><a class="headingstext" href="/properties/filter" >Filter</a></li>
+                <% end %>
         <% end %>
       </ul>
     </nav>

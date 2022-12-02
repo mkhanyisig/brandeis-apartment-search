@@ -29,6 +29,7 @@
 
 <% if @user.is_student %>
     <%= link_to "Back", "/properties", class: "btn btn-info" %>
+    <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-info" %>
 <% else %>
     <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
 <% end %>
