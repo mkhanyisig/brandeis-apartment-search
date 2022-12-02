@@ -3,7 +3,7 @@ class SessionsController < ApplicationController
     user = User.find_by(username: params[:session][:username].downcase)
     if user && user.authenticate(params[:session][:password])
       reset_session
-      session[:user_id] = user.id # log in
+      session[:user_id] = user.id
       redirect_to '/properties'
       flash[:success] = "Logged in successfully.   Welcome "+user.username+" !!"
     else
