@@ -41,8 +41,10 @@ class PropertiesController < ApplicationController
         cur_user
         if !@user.is_student
             @landlord = Landlord.find_by(id: @user.landlord_id)
+            @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
+            puts(Landlord.all)
         end 
-        @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
+        
     end 
 
     def new
@@ -97,6 +99,7 @@ class PropertiesController < ApplicationController
         else
             redirect_to '/students/inquiries'
             flash[:danger] = "Property already added to wishlist"
+            puts("Property already added to wishlist")
         end
     end
 
