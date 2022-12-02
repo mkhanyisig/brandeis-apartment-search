@@ -4,8 +4,12 @@ class SessionsController < ApplicationController
     if user && user.authenticate(params[:session][:password])
       reset_session
       session[:user_id] = user.id
-      redirect_to '/properties'
       flash[:success] = "Logged in successfully.   Welcome "+user.username+" !!"
+      if user.is_student
+        redirect_to '/properties'
+      else
+        redirect_to '/properties/list'
+      end
     else
       redirect_to "/login"
       flash[:warning] = "Invalid Username or Password. Please try again"

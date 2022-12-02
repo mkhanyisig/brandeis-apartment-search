@@ -5,21 +5,28 @@
 <br>
 <br>
 <%= render "layouts/flash" %>
- <button><%= link_to "Create New Property", "/properties/new" %></button>
 
 <h1>Your Properties</h1>
+ <%= link_to "Create New Property", "/properties/new", class: 'btn btn-success form-control'%>
+
 <% @properties.each do |property| %>
     <div class = "lol" >
-    <p class = "pagination">
+    <div class = "show_image">
      <% if property.image.attached? %>
-        <%= image_tag property.image %>
+        <%= image_tag property.image, class: "show_image" %>
+    <% else %>
+        <%= image_tag "invalid.jpg", class: "show_image" %>
     <% end %>
-    <h3>Address: <%= property.address %></h3>
-    <h3>Max Occupancy: <%= property.max_occupancy %></h3>
+    </div>
+    <div class = "text">
+    <h3>Address: <%= property.address  %></h3>
     <h3>Monthly Rent: $<%= property.rent_per_month %></h3>
-    <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-danger' %> 
-    <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-primary' %>
+    <h3>Number of Rooms: <%= property.number_of_rooms%></h3>
+    <h3>Number of Bathrooms: <%= property.number_of_bathrooms  %></h3>
+    <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-danger' %>
+    <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-primary' %> 
     <%= link_to "More Information", property_path(property), method: :show, class: "btn btn-info" %> 
+    </div>
     </div>
 <% end %>
 </div>
