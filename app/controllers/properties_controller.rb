@@ -14,8 +14,6 @@ class PropertiesController < ApplicationController
 
     def results
         cur_user
-        @properties = Property.all
-        puts(@properties.size)
         if params[:rent_per_month].present?
             @properties = @properties.where("rent_per_month <= ?", params[:rent_per_month])
         end
@@ -83,11 +81,8 @@ class PropertiesController < ApplicationController
 
     def list
         cur_user
-        if !@user.is_student
-            @landlord = Landlord.find_by(id: @user.landlord_id)
-            @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
-            puts(Landlord.all)
-        end 
+        @landlord = Landlord.find_by(id: @user.landlord_id)
+        @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
         
     end 
 
@@ -136,9 +131,11 @@ class PropertiesController < ApplicationController
     end
     
     def add_to_wishlist
+        cur_user
         @wishlist = Wishlist.new(property_id: params[:property_id])
         @wishlist.student_id = @user.student_id
         @wishlist.is_interested = true
+        UserMailer.inquiry_email(@user, @wishlist).deliver_now
         if @wishlist.save
             redirect_to '/students/inquiries'
             flash[:success] = "Property added to wishlist"
@@ -163,11 +160,11 @@ class PropertiesController < ApplicationController
     private 
 
     def property_params
-        params.permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
+        params.permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :time_from_campus_walking, :time_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
 
     def property_params_update
-        params.require(:property).permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
+        params.require(:property).permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :time_from_campus_walking, :time_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
 
 

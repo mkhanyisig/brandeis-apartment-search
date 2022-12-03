@@ -4,11 +4,6 @@ import { application } from "controllers/application"
 
 // Eager load all controllers defined in the import map under controllers/**/*_controller
 import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
-import { Application } from "stimulus"
-import Carousel from "stimulus-carousel"
-
-const application = Application.start()
-application.register("carousel", Carousel)
 eagerLoadControllersFrom("controllers", application)
 
 // Lazy load controllers as they appear in the DOM (remember not to preload controllers in import map!)
