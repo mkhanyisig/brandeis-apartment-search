@@ -69,6 +69,7 @@ class PropertiesController < ApplicationController
         if params[:is_graduate_allowed].present?
             @properties = @properties.where("is_graduate_allowed = ?", params[:is_graduate_allowed])
         end
+        flash.now[:success] = "Filter applied"
         
     end
     
@@ -76,7 +77,9 @@ class PropertiesController < ApplicationController
         cur_user
         @property = Property.find(params[:id])
         landlord = @property.landlord
-        @average_score = landlord.reviews.average(:score).round(1)
+        if landlord.reviews.count > 0
+            @average_score = landlord.reviews.average(:score).round(1)
+        end 
     end
 
     def list
@@ -101,7 +104,7 @@ class PropertiesController < ApplicationController
         respond_to do |format|
             if @property.save
                 format.html { redirect_to "/properties/list" }
-                flash[:success] = "Property created"
+                flash.now[:success] = "Property created"
                 format.json { render :list, status: :created, location: @property }
             else
                 format.html { render :create }
@@ -121,7 +124,7 @@ class PropertiesController < ApplicationController
         respond_to do |format|
         if @property.update(property_params_update)
             format.html { redirect_to "/properties/list" }
-            flash[:alert] = "Property updated"
+            flash.now[:alert] = "Property updated"
             format.json { render :edit, status: :ok, location: @property }
         else
             format.html { render :edit }
@@ -138,10 +141,10 @@ class PropertiesController < ApplicationController
         UserMailer.inquiry_email(@user, @wishlist).deliver_now
         if @wishlist.save
             redirect_to '/students/inquiries'
-            flash[:success] = "Property added to wishlist"
+            flash.now[:success] = "Property added to wishlist"
         else
             redirect_to '/students/inquiries'
-            flash[:danger] = "Property already added to wishlist"
+            flash.now[:danger] = "Property already added to wishlist"
             puts("Property already added to wishlist")
         end
     end
@@ -149,7 +152,7 @@ class PropertiesController < ApplicationController
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
-        flash[:danger] = "Property deleted"
+        flash.now[:danger] = "Property deleted"
         redirect_to "/properties/list"
     end
 

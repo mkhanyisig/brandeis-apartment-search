@@ -17,7 +17,7 @@ class UsersController < ApplicationController
       session[:user_id] = @user.id
       UserMailer.welcome_email(@user).deliver_now
 
-      flash[:info] = "User account created. Welcome "+@user.username+" ! "
+      flash.now[:info] = "User account created. Welcome "+@user.username+" ! "
       if @user.is_student
         redirect_to '/properties'
         
@@ -26,7 +26,7 @@ class UsersController < ApplicationController
       end
       
     else
-      flash[:danger] = "Please provide all required 'New User' fields to Signup"
+      flash.now[:danger] = "Please provide all required 'New User' fields to Signup"
       redirect_to "/signup"
     end
   end 

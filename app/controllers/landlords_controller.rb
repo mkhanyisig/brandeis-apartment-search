@@ -80,11 +80,11 @@ class LandlordsController < ApplicationController
                 @landlord = Landlord.find_by(id: @user.id)
             else
                 redirect_to "/login"
-                flash[:warning] = "You are not a landlord"
+                flash.now[:warning] = "You are not a landlord"
             end
         else
             redirect_to "/login"
-            flash[:warning] = "You are not logged in"
+            flash.now[:warning] = "You are not logged in"
         end
     end
 
