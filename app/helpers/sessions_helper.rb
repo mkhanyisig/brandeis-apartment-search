@@ -15,4 +15,13 @@ module SessionsHelper
         session.delete(:user_id)
         @current_user = nil
     end
+
+    def is_student?
+        if !logged_in?
+            return false
+        else
+            user=current_user
+            return user.is_student
+        end
+    end
 end

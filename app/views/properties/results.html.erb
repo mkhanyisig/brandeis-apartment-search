@@ -1,18 +1,44 @@
 <br>
 <br>
-<h1>Current Listings</h1>
-<button><%= link_to "Filter", "/properties/filter" %></button>
+<br>
+<br>
+<br>
+
+<div class = "wrap">
+      <%= render "properties/filter" %> <br>
+</div>
+<h1>Available Properties</h1>
+<% if @properties.size < 1 %>
+  <h3>Sorry, no properties match your search criteria.</h3>
+<% else %>
 <% @properties.each do |property| %>
-    <div class = "lol" >
-    <p class = "pagination">
+   <div class = "lol" >
+    <div class = "show_image">
+     <% if property.image.attached? %>
+        <%= image_tag property.image, class: "show_image" %>
+    <% else %>
+        <%= image_tag "invalid.jpg", class: "show_image" %>
+    <% end %>
+    </div>
+    <div class = "text">
     <h3>Address: <%= property.address %></h3>
     <h3>Rent Per Month: <%= property.rent_per_month%></h3>
-    <h3>Number of Rooms: <%= property.number_of_rooms %></h3>
-    <h3>Number of Bathrooms: <%= property.number_of_bathrooms %></h3>
-  <button><%= link_to "Details", property_path(property) %> </button>
-    </div>
+    <h3>Number of Rooms: <%= property.number_of_rooms%></h3>
+    <h3>Number of Bathrooms: <%= property.number_of_bathrooms  %></h3>
+  <%= link_to  "More Information", property_path(property), method: :show, class: "btn btn-info" %>
+  <%= button_to "Add to Wishlist", action: :add_to_wishlist, params: {property_id: property.id}, method: :post, class: "btn btn-danger" %>
+  </div >
+</div>
+<% end %>
 <% end %>
 </div>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
 
 
 

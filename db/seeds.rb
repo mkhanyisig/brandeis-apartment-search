@@ -9,7 +9,7 @@
 require "faker"
 
 class_standing = ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"]
-for a in 1..100 do
+for a in 1..200 do
     cur =  rand(0..4)
     Student.create!(name: Faker::Name.name,
     email: Faker::Internet.email, 
@@ -38,7 +38,6 @@ for a in 1..100 do
         is_furnished: Faker::Boolean.boolean,
         additional_info: Faker::Lorem.paragraph)
 
-
     LeaseRelationship.create!(student_id: Student.all.sample.id,
         property_id: Property.all.sample.id,
         landlord_id: Landlord.all.sample.id,
@@ -53,7 +52,7 @@ for a in 1..100 do
         score: Faker::Number.within(range: 1..5),
         review: Faker::Lorem.paragraph)
     
-    Wishlist.create!(student_id: Student.all.sample.id,property_id: Property.all.sample.id, is_interested:Faker::Boolean.boolean(true_ratio: 0.5))
+    #Wishlist.create!(student_id: Student.all.sample.id,property_id: Property.all.sample.id, is_interested:Faker::Boolean.boolean(true_ratio: 0.9))
 end 
 
     

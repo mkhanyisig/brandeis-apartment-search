@@ -1,6 +1,10 @@
-<li>
-   <p>Student: <%= review.student_id%></p>
-   <p>Score: <%= review.score%></p>
-   <p>Review: <%= review.review%></p>
-   <p>Created at: <%= review.created_at%></p>
-</li>
+<div class="list-item">
+   <div><a href="#" data-abc="true"><span class="w-48 avatar gd-warning">S</span></a></div>
+   <div class="flex">
+      <p class="item-author text-color" data-abc="true"><%= Student.find(review.student_id).name %>&emsp;Score: <%= review.score%> </p>
+      <div>Review: <%= review.review%></div>
+   </div>
+   <div class="no-wrap">
+      <div class="text-muted"><%= review.created_at%></div>
+   </div>
+</div>

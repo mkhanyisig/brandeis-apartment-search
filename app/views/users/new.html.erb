@@ -7,17 +7,16 @@
   <%= render "layouts/flash" %>
   <div class="col-md-6 col-md-offset-3">
       <%= form_with(model: @user,local: true) do |f| %>
+      <%= render 'layouts/error_messages' %>
 
       <div class="form-group">
-        Are you a?<br>
-        <button name='student' type='button'>Student</button>
-        <button name='landlord' type='button'>Landlord</button>
-        <br>
+        <%= f.radio_button :is_student, true %> Student
+        <%= f.radio_button :is_student, false %> Landlord<br>
       </div>
 
       <div class="form-group">
         <%= f.label :email %><br/>
-        <%= f.text_field :email, class: "form-control" %>
+        <%= f.email_field :email, class: "form-control"%>
       </div>
 
       <div class="form-group">
@@ -31,11 +30,11 @@
       </div>
 
       <div class="form-group">
-        <%= f.label :confirm_password %><br/>
+        <%= f.label :password_confirmation, "Confirmation" %><br/>
         <%= f.password_field :password_confirmation, class: "form-control" %>
       </div>
       <div class="form-group">
-      Already Have An Account? <a class="headingstext" href="/login" >Log-in</a>
+      Already Have An Account? <a class= href = "/login" >Log-in</a>
       </div>
 
       <div class="form-group">

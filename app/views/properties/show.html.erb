@@ -2,8 +2,12 @@
 <br>
 <br>
 <br>
+<% if @property.image.attached? %>
+    <%= image_tag @property.image, class: "image" %>
+<% end %>
 
-<p> Address: <%= @property.address %> </p>
+<p> Address <%= @property.address %> </p>
+<p> Max Occupancy: <%= @property.max_occupancy %> </p>
 <p> Monthly Rent: $<%= @property.rent_per_month %> </p>
 <p> Number of Rooms: <%= @property.number_of_rooms %> </p>
 <p> Number of Bathrooms: <%= @property.number_of_bathrooms %> </p>
@@ -19,10 +23,29 @@
 <p> Landlord Name: <%= @property.landlord.name %> </p>
 <p> Contact Information </p>
 <p> Landlord Email: <%= @property.landlord.email %> </p>
-<p><%= Review.find_by(landlord_id: @property.landlord_id).review %> </p>
-<p>Overall Score: <%= Review.find_by(landlord_id: @property.landlord_id).score %> </p>
+<p> ______________ <p>
 
-<button><%= link_to "Back", :back %></button>
+
+
+<% 
+@review = Review.where(landlord_id: @property.landlord_id)
+@review.each do |review| %>
+    <p> Reviewer: <%= review.student.name %> </p>
+    <p> Score: <%=  review.score %> </p>
+    <p> Review:<%= review.review %> </p>
+    <p> ______________ <p>
+<% end %>
+
+<p>Overall Score: <%= @average_score %> </p>
+
+<% if @user.is_student %>
+    <%= link_to "Back", "/properties", class: "btn btn-info" %>
+    <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-info" %>
+<% else %>
+    <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
+<% end %>
+
+
 
 
 

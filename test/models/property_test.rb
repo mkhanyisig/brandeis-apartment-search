@@ -14,6 +14,11 @@ class PropertyTest < ActiveSupport::TestCase
         assert @property.valid?
     end
 
+    test "max_occupancy should be present" do
+        @property.max_occupancy = 4
+        assert @property.valid?
+    end
+
     test "is_undergrad_allowed should be present" do
         @property.is_undergrad_allowed = true
         assert @property.valid?
@@ -88,6 +93,10 @@ class PropertyTest < ActiveSupport::TestCase
         @property.landlord = landlords(:john)
         assert @property.valid?
     end
+
+    
+
+
 
 
 
