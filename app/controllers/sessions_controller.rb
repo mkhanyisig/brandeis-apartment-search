@@ -10,10 +10,10 @@ class SessionsController < ApplicationController
       else
         redirect_to '/properties/list'
       end
-    else
-      redirect_to "/login"
-      flash[:warning] = "Invalid Username or Password. Please try again"
-    end
+      else
+        flash[:danger] = "Invalid username/password combination"
+        redirect_to '/login'
+    end 
   end
 
 
