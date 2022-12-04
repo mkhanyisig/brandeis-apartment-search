@@ -1,6 +1,52 @@
-/* CSS For Property Listing Page */
+
 @import "bootstrap-sprockets";
 @import "bootstrap";
+
+/* CSS For Property Listing Page */
+
+
+.list-group-flush>.list-group-item {
+  border-width: 0 0 0px;
+}
+
+.list-group-item {
+  border: 0.2px solid rgba(0,0,0,.125);
+  padding: 0.5rem 0.5rem;
+  text-align: center;
+}
+.card-header{
+  text-align: center;
+  font-size: 24px !important;
+}
+.card-columns {
+    -webkit-column-count: 3;
+    -moz-column-count: 3;
+    column-count: 3;
+    -webkit-column-gap: 1.25rem;
+    -moz-column-gap: 1.25rem;
+    column-gap: 1.25rem;
+}
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+  border-radius: 25px;
+  margin-left: 5px;
+  margin-right: 5px;
+  border: none;
+  &:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
+  }
+  a {
+    color: initial;
+    &:hover {
+      text-decoration: initial;
+    }
+  }
+  .text-muted i {
+    margin: 0 10px;
+  }
+}
+
 /* header */
 
 .container {
@@ -340,6 +386,7 @@ color: rgb(5, 0, 0);
 }
 
 .block,
+/*
 .card {
   background: #fff;
   border-width: 0;
@@ -347,6 +394,7 @@ color: rgb(5, 0, 0);
   box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
   margin-bottom: 1.5rem
 }
+*/
 
 .avatar {
   position: relative;
@@ -569,7 +617,7 @@ a:link{
   float: left;
   margin: 10px;
   padding: 10px;
-  border: 1px solid rgb(7, 0, 0);
+  border: 0px solid #000;
 }
 
 .footer {
