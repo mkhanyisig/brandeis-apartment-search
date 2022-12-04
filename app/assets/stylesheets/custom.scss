@@ -14,6 +14,10 @@
   padding: 0.5rem 0.5rem;
   text-align: center;
 }
+.card-header{
+  text-align: center;
+  font-size: 24px !important;
+}
 .card-columns {
     -webkit-column-count: 3;
     -moz-column-count: 3;
@@ -613,7 +617,7 @@ a:link{
   float: left;
   margin: 10px;
   padding: 10px;
-  border: 1px solid rgb(7, 0, 0);
+  border: 0px solid #000;
 }
 
 .footer {
