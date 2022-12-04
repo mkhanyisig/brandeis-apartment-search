@@ -26,6 +26,8 @@ gem 'sass-rails'
 
 gem 'kaminari'
 gem 'devise'
+gem 'figaro'
+
 
 
 

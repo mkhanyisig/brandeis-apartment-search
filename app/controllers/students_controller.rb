@@ -10,7 +10,7 @@ class StudentsController < ApplicationController
         @wishlist = Wishlist.find(params[:wishlist_id])
         @wishlist.update(is_interested: false)
         redirect_to '/students/inquiries'
-        flash[:success] = "You have deleted the inquiry"
+        flash.now[:success] = "You have deleted the inquiry"
     end
 
     def filter

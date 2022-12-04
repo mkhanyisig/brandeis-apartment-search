@@ -109,6 +109,8 @@ GEM
     faker (2.23.0)
       i18n (>= 1.8.11, < 2)
     ffi (1.15.5)
+    figaro (1.2.0)
+      thor (>= 0.14.0, < 2)
     formatador (1.1.0)
     globalid (1.0.0)
       activesupport (>= 5.0)
@@ -305,6 +307,7 @@ GEM
     zeitwerk (2.6.0)
 
 PLATFORMS
+  x64-mingw-ucrt
   x86_64-darwin-20
   x86_64-linux
 
@@ -317,6 +320,7 @@ DEPENDENCIES
   debug
   devise
   faker (~> 2.18)
+  figaro
   guard (= 2.18.0)
   guard-minitest (= 2.4.6)
   importmap-rails
@@ -343,4 +347,4 @@ RUBY VERSION
    ruby 3.1.2p20
 
 BUNDLED WITH
-   2.3.22
+   2.3.7

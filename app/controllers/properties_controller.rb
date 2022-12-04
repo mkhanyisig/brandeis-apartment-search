@@ -14,8 +14,6 @@ class PropertiesController < ApplicationController
 
     def results
         cur_user
-        @properties = Property.all
-        puts(@properties.size)
         if params[:rent_per_month].present?
             @properties = @properties.where("rent_per_month <= ?", params[:rent_per_month])
         end
@@ -71,6 +69,7 @@ class PropertiesController < ApplicationController
         if params[:is_graduate_allowed].present?
             @properties = @properties.where("is_graduate_allowed = ?", params[:is_graduate_allowed])
         end
+        flash.now[:success] = "Filter applied"
         
     end
     
@@ -78,16 +77,15 @@ class PropertiesController < ApplicationController
         cur_user
         @property = Property.find(params[:id])
         landlord = @property.landlord
-        @average_score = landlord.reviews.average(:score).round(1)
+        if landlord.reviews.count > 0
+            @average_score = landlord.reviews.average(:score).round(1)
+        end 
     end
 
     def list
         cur_user
-        if !@user.is_student
-            @landlord = Landlord.find_by(id: @user.landlord_id)
-            @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
-            puts(Landlord.all)
-        end 
+        @landlord = Landlord.find_by(id: @user.landlord_id)
+        @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
         
     end 
 
@@ -106,7 +104,7 @@ class PropertiesController < ApplicationController
         respond_to do |format|
             if @property.save
                 format.html { redirect_to "/properties/list" }
-                flash[:success] = "Property created"
+                flash.now[:success] = "Property created"
                 format.json { render :list, status: :created, location: @property }
             else
                 format.html { render :create }
@@ -126,7 +124,7 @@ class PropertiesController < ApplicationController
         respond_to do |format|
         if @property.update(property_params_update)
             format.html { redirect_to "/properties/list" }
-            flash[:alert] = "Property updated"
+            flash.now[:alert] = "Property updated"
             format.json { render :edit, status: :ok, location: @property }
         else
             format.html { render :edit }
@@ -136,15 +134,17 @@ class PropertiesController < ApplicationController
     end
     
     def add_to_wishlist
+        cur_user
         @wishlist = Wishlist.new(property_id: params[:property_id])
         @wishlist.student_id = @user.student_id
         @wishlist.is_interested = true
+        UserMailer.inquiry_email(@user, @wishlist).deliver_now
         if @wishlist.save
             redirect_to '/students/inquiries'
-            flash[:success] = "Property added to wishlist"
+            flash.now[:success] = "Property added to wishlist"
         else
             redirect_to '/students/inquiries'
-            flash[:danger] = "Property already added to wishlist"
+            flash.now[:danger] = "Property already added to wishlist"
             puts("Property already added to wishlist")
         end
     end
@@ -152,7 +152,7 @@ class PropertiesController < ApplicationController
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
-        flash[:danger] = "Property deleted"
+        flash.now[:danger] = "Property deleted"
         redirect_to "/properties/list"
     end
 
@@ -163,11 +163,11 @@ class PropertiesController < ApplicationController
     private 
 
     def property_params
-        params.permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
+        params.permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :time_from_campus_walking, :time_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
 
     def property_params_update
-        params.require(:property).permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :distance_from_campus_walking, :distance_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
+        params.require(:property).permit(:address, :image, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :time_from_campus_walking, :time_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info)
     end
 
 

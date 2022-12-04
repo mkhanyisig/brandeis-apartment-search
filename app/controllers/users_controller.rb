@@ -13,15 +13,20 @@ class UsersController < ApplicationController
       @user.landlord_id=landlord.id
     end
     if @user.save
-      flash[:notice] = "User created."
+      reset_session
+      session[:user_id] = @user.id
+      UserMailer.welcome_email(@user).deliver_now
+
+      flash.now[:info] = "User account created. Welcome "+@user.username+" ! "
       if @user.is_student
         redirect_to '/properties'
+        
       else  
         redirect_to '/properties/list'
       end
       
     else
-      flash[:danger] = "Please provide all required 'New User' fields to Signup"
+      flash.now[:danger] = "Please provide all required 'New User' fields to Signup"
       redirect_to "/signup"
     end
   end 
@@ -30,4 +35,4 @@ class UsersController < ApplicationController
     def user_params
         params.require(:user).permit(:username, :email, :password, :password_confirmation, :is_student)
     end
-  end 
+  end
