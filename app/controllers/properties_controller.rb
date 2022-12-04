@@ -13,6 +13,7 @@ class PropertiesController < ApplicationController
     end
 
     def results
+        @properties = Property.all
         cur_user
         if params[:rent_per_month].present?
             @properties = @properties.where("rent_per_month <= ?", params[:rent_per_month])
