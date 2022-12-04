@@ -14,19 +14,25 @@
                         </div>
                     </div>
                     <div class = "row d-flex align-items-center justify-content-center">
-                        
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item">Address:  <%= property.address  %></li>
                             <li class="list-group-item">Monthly Rent: $<%= property.rent_per_month %></li>
                             <li class="list-group-item">Number of Rooms: <%= property.number_of_rooms%></li>
                             <li class="list-group-item">Number of Bathrooms: <%= property.number_of_bathrooms %></li>
                         </ul>
-
+                         <% if @user.is_student %>
+                        <div class = "col d-flex align-items-center justify-content-center">       
+                            <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
+                            <%= button_to "Add to Wishlist", action: :add_to_wishlist, params: {property_id: property.id}, method: :post%>
+                        </div>
+                        <% else %>
                         <div class = "col d-flex align-items-center justify-content-center">
                             <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-primary' %>
                             <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-primary' %>       
                             <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
                         </div>
+                        <% end %>
+
 
                         
                     </div>
