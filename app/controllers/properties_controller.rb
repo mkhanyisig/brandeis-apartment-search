@@ -79,7 +79,7 @@ class PropertiesController < ApplicationController
         landlord = @property.landlord
         if landlord.reviews.count > 0
             @average_score = landlord.reviews.average(:score).round(1)
-        end 
+        end
     end
 
     def list

@@ -39,7 +39,7 @@
                         <div class = "col d-flex align-items-center justify-content-center">
                             <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-primary' %>
                             <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-primary' %>       
-                            <%= button_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
+                            <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
                         </div>
 
                         
