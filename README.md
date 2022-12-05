@@ -2,7 +2,7 @@
 
 Summary: Brandeis Apartment Search is a two-sided platform where both landlords can post their listing to specifcally Brandeis students and Brandeis students can find housing near campus. For many students finding off campus housing can be very diffcult with mutliple different websites and facebook groups as well as potentially scammers and lack of information on landlords. We want to create a centralized platform safe for Brandeis students with verfied housing as well as landlord reviews so people can see what they're getting into.
 
-Features: Postings Properties, Filtering(Price, Bedrooms, Bathrooms, In-Laundry Unit, Distance to Campus, etc), Log-In/Sign-Up, WishList, (CRM) - Tenant & Landlord Dashboard. Landlord Reviews (Rate My Professor for landlords).
+Features: Postings Properties, Filtering(Price, Bedrooms, Bathrooms, In-Laundry Unit, Distance to Campus, etc), Log-In/Sign-Up, WishList, (CRM) - Tenant & Landlord Dashboard. Landlord Reviews (Rate My Professor for landlords), Mailing feature on sign-up and 
 
 Trello Link: https://trello.com/b/9N1LRoab/brandeis-apartment-search
 
@@ -10,13 +10,17 @@ Heroku Link: https://blooming-waters-59803.herokuapp.com/
 
 URLS/Routes: 
 /properties
-/properties/filter
+/properties/list
 /landlords/inquiries
+/student/inquiries
 /signup
 /login
-/landlords/inquiries?landlord_id=1
-/reviews/?landlord_id=1
 /static_pages/about
+/reviews
+/reviews/new
+/properties/#/edit
+/properties/new
+
 
 
 
@@ -47,9 +51,6 @@ username
 email
 password_digest
 
-**Planned Views**
-
-Property Listing Property Page Property Tracker(Not Implemented) View Inquiries (Landlord) Landlord (Add/Remove Property) Sign Up/Login Page HomePage About Page
 
 **Gems**
 gem "will_paginate",           "3.3.1"
@@ -69,6 +70,9 @@ minitest provides a complete suite of testing facilities supporting TDD, BDD, mo
 
 gem "minitest-reporters",       "1.5.0"
 Death to haphazard monkey-patching! Extend Minitest through simple hooks.
+
+gem "figaro"
+Used to hide senstive information like usernames and passwords and automatically uses a .gitignore so it doesn't appear anywhere online.
 
 **How To Run Test**
 ```
