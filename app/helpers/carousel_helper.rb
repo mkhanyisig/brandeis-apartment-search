@@ -1,66 +1,35 @@
 module CarouselHelper
-    def carousel_for(images)
-      Carousel.new(self, images).html
+  include ActionView::Helpers::TagHelper
+
+  def carousel(images)
+    # Create a wrapper element for the carousel
+    carousel_wrapper = content_tag(:div, class: "carousel-wrapper") do
+      # Create an inner element for the carousel items
+      carousel_inner = content_tag(:div, class: "carousel-inner") do
+        # Create a div for each image in the images array
+        images.map do |image|
+          content_tag(:div, class: "item") do
+            # Create an image element for each image
+            image_tag(image)
+          end
+        end.join("\n").html_safe
+      end
+
+      # Create left and right controls for the carousel
+      left_control = content_tag(:a, class: "left carousel-control", href: "#carousel", role: "button", "data-slide" => "prev") do
+        content_tag(:span, "", class: "glyphicon glyphicon-chevron-left", "aria-hidden" => "true") +
+        content_tag(:span, "Previous", class: "sr-only")
+      end
+      right_control = content_tag(:a, class: "right carousel-control", href: "#carousel", role: "button", "data-slide" => "next") do
+        content_tag(:span, "", class: "glyphicon glyphicon-chevron-right", "aria-hidden" => "true") +
+        content_tag(:span, "Next", class: "sr-only")
+      end
+
+      # Return the carousel inner element and controls
+      carousel_inner + left_control + right_control
     end
-  
-    class Carousel
-      def initialize(view, images)
-        @view, @images = view, images
-        @uid = SecureRandom.hex(6)
-      end
-  
-      def html
-        content = safe_join([indicators, slides, controls])
-        content_tag(:div, content, id: uid, class: 'carousel slide')
-      end
-  
-      private
-  
-      attr_accessor :view, :images, :uid
-      delegate :link_to, :content_tag, :image_tag, :safe_join, to: :view
-  
-      def indicators
-        items = images.count.times.map { |index| indicator_tag(index) }
-        content_tag(:ol, safe_join(items), class: 'carousel-indicators')
-      end
-  
-      def indicator_tag(index)
-        options = {
-          class: (index.zero? ? 'active' : ''),
-          data: { 
-            target: uid, 
-            slide_to: index
-          }
-        }
-  
-        content_tag(:li, '', options)
-      end
-  
-      def slides
-        items = images.map.with_index { |image, index| slide_tag(image, index.zero?) }
-        content_tag(:div, safe_join(items), class: 'carousel-inner')
-      end
-  
-      def slide_tag(image, is_active)
-        options = {
-          class: (is_active ? 'item active' : 'item'),
-        }
-  
-        content_tag(:div, image_tag(image), options)
-      end
-  
-      def controls
-        safe_join([control_tag('left'), control_tag('right')])
-      end
-  
-      def control_tag(direction)
-        options = {
-          class: "#{direction} carousel-control",
-          data: { slide: direction == 'left' ? 'prev' : 'next' }
-        }
-  
-        icon = content_tag(:i, '', class: "glyphicon glyphicon-chevron-#{direction}")
-        control = link_to(icon, "##{uid}", options)
-      end
-    end
+
+    # Return the carousel wrapper element
+    carousel_wrapper
   end
+end

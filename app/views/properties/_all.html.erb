@@ -7,8 +7,32 @@
                 <div class = "card" style="width: 350px;">
                     <div class = "row-md-4 d-flex align-items-center justify-content-center">
                         <div class = "show_image ">
-                            <% if property.image.attached? %>
-                                <%= image_tag property.image, class: "show_image" %>
+                            <% img = [] %>
+                            <% property.image.each do |image| %>
+                                <% img.append(image) %>
+                            <% end %>
+                            <% if img.length > 0 %>
+                                <script src="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/js/swiffy-slider.min.js" crossorigin="anonymous" defer></script>
+                                <link href="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/css/swiffy-slider.min.css" rel="stylesheet" crossorigin="anonymous">
+                                <div class="swiffy-slider">
+                                <ul class="slider-container">
+                                <% img.each do |photo|%>
+                                <li><%= link_to image_tag(photo, class: "show_image") %></li>
+                                <% end %>
+                                </ul>
+
+                                <button type="button" class="slider-nav"></button>
+                                <button type="button" class="slider-nav slider-nav-next"></button>
+
+                                <div class="slider-indicators">
+                                    <button class="active"></button>
+                                    <% if img.length > 2 %>
+                                    <% for a in 2..img.size do%>
+                                    <button></button>
+                                    <% end %>
+                                    <% end %>
+                                </div>
+                            </div>
                             <% else %>
                                 <%= image_tag "invalid.jpg", class: "show_image" %>
                             <% end %>

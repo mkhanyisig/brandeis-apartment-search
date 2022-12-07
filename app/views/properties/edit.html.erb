@@ -95,9 +95,10 @@
             <%= f.text_area :additional_info %> <br>
       </div>
 
-      <div class = "form-group">
-          <%= f.label :image, "Change Photo" %><br>
-          <%= f.file_field :image, style: "margin-left:700px" %> <br>
+       <div class = "form-group">
+                <%= f.label "Upload Photos Of Your Property" %> <br>
+                <%= f.file_field :image, :multiple => true, style: "margin-left:700px" %> <br>
+            </div>
 
         <%= f.submit 'Update', class: "btn btn-primary"%>
         <%= link_to "Go Back To Your Properties", "/properties/list", class: "btn btn-danger" %>
