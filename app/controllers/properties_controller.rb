@@ -13,6 +13,7 @@ class PropertiesController < ApplicationController
     end
 
     def results
+        @properties = Property.all
         cur_user
         @properties = Property.all
         if params[:rent_per_month].present?

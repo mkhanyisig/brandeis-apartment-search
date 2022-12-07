@@ -635,8 +635,6 @@ a:link{
   background-color: #104076;
 }
 
-
-
 /* Reviews landlord */
 
 .title {
@@ -680,3 +678,39 @@ a:link{
 .dropdown-review:hover .dropdown-content-review {
   display: block;
 }
+
+.imagelogo {
+  text-align: center;
+  width: 30%;
+  padding-bottom: 1%;
+  height: auto;
+  margin: auto;
+  display: block;
+  border-radius: 10%;
+}
+
+.headingstexts {
+  color: #165a72
+}
+
+.applicationIndexHeader {
+  font-size: 2vw;
+  margin-bottom: 1%;
+}
+
+.description{
+  padding: 1% 7.5% 1% 7.5%;
+}
+
+.carousel {
+  width: 70%;
+  height: 70%;
+  margin: auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+// #slogan{
+//   font-size: 3vw;
+// }
