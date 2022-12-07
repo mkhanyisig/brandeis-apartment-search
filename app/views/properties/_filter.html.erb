@@ -1,99 +1,99 @@
 
-<% provide(:title, "Filter") %>
 
 
-    <div class = "card">
+<div class = "col">
+<div class = "card">
     <div class = "row justidy-content-center">
         <div class="card-header">
             Filter
         </div> 
-        <div class="col justidy-content-center">
-        <div class = "col-12 justidy-content-center">
-            <div class ="row justidy-content-center">
-                <%= form_with url: '/properties/results', method: :get do |f| %>
-                    <div class = "form-group">
-                        <%= f.label :max_occupancy, "Max Occupancy" %><br>
-                        <%= f.number_field :max_occupancy %> <br>
-                    </div>
 
-                    <div class = "form-group">
-                        <%= f.label :rent_per_month, "Monthy Rent"%><br>
-                        <%= f.number_field :rent_per_month %> <br>
-                    </div>
-                    <div class = "form-group">
-                        <%= f.label :number_of_rooms, "Avaliable Rooms" %><br>
-                        <%= f.number_field :number_of_rooms %> <br>
-                    </div>
-
-                    <div class = "form-group">
-                        <%= f.label :number_of_bathrooms, "Number of Bathrooms" %><br>
-                        <%= f.number_field :number_of_bathrooms %> <br>
-                    </div>
+        <div class ="row justidy-content-center">
+            <%= form_with url: '/properties/results', method: :get do |f| %>
+                <div class = "form-group">
+                    <%= f.label :max_occupancy, "Max Occupancy" %><br>
+                    <%= f.number_field :max_occupancy %> <br>
+                </div>
 
                 <div class = "form-group">
-                        <%= f.label :time_from_campus_walking, "Time Walking From Campus" %><br>
-                        <%= f.number_field :time_from_campus_walking %> <br>
-                    </div>
+                    <%= f.label :rent_per_month, "Monthy Rent"%><br>
+                    <%= f.number_field :rent_per_month %> <br>
+                </div>
+                <div class = "form-group">
+                    <%= f.label :number_of_rooms, "Avaliable Rooms" %><br>
+                    <%= f.number_field :number_of_rooms %> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :time_from_campus_driving, "Time Driving From Campus" %><br>
-                        <%= f.number_field :time_from_campus_driving %> <br>
-                    </div>    
-                    
+                <div class = "form-group">
+                    <%= f.label :number_of_bathrooms, "Number of Bathrooms" %><br>
+                    <%= f.number_field :number_of_bathrooms %> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :has_garage_parking, "Garage Parking" %><br>
-                        <%= f.select :has_garage_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]])%> <br>
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :time_from_campus_walking, "Time Walking From Campus" %><br>
+                    <%= f.number_field :time_from_campus_walking %> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :has_onstreet_parking, "Street Parking" %><br>
-                        <%= f.select :has_onstreet_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
+                <div class = "form-group">
+                    <%= f.label :time_from_campus_driving, "Time Driving From Campus" %><br>
+                    <%= f.number_field :time_from_campus_driving %> <br>
+                </div>    
+                
 
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :has_garage_parking, "Garage Parking" %><br>
+                    <%= f.select :has_garage_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]])%> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :is_utilities_included, "Utilities Included" %><br>
-                        <%= f.select :is_utilities_included, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]])%> <br>
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :has_onstreet_parking, "Street Parking" %><br>
+                    <%= f.select :has_onstreet_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
 
-                    <div class = "form-group">
-                        <%= f.label :is_graduate_allowed, "Are Graduate Students Allowed?" %><br>
-                        <%= f.select :is_graduate_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                    </div>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :is_undergrad_allowed, "Are Undergraduate Students Allowed?" %><br>
-                        <%= f.select :is_undergrad_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :is_utilities_included, "Utilities Included" %><br>
+                    <%= f.select :is_utilities_included, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]])%> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :is_pet_allowed, "Are Pets Allowed?" %><br>
-                        <%= f.select :is_pet_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :is_graduate_allowed, "Are Graduate Students Allowed?" %><br>
+                    <%= f.select :is_graduate_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :in_unit_laundry, "In-Unit Laundry?"%><br>
-                        <%= f.select :in_unit_laundry, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :is_undergrad_allowed, "Are Undergraduate Students Allowed?" %><br>
+                    <%= f.select :is_undergrad_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :is_furnished, "Comes Furnished?" %><br>
-                        <%= f.select :is_furnished, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :is_pet_allowed, "Are Pets Allowed?" %><br>
+                    <%= f.select :is_pet_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
+                </div>
 
-                    <div class = "form-group">
-                        <%= f.label :address, "Address" %><br>
-                        <%= f.text_field :address %> <br> 
-                    </div>
+                <div class = "form-group">
+                    <%= f.label :in_unit_laundry, "In-Unit Laundry?"%><br>
+                    <%= f.select :in_unit_laundry, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
+                </div>
+
+                <div class = "form-group">
+                    <%= f.label :is_furnished, "Comes Furnished?" %><br>
+                    <%= f.select :is_furnished, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
+                </div>
+
+                <div class = "form-group">
+                    <%= f.label :address, "Address" %><br>
+                    <%= f.text_field :address %> <br> 
+                </div>
+                <div class = "form-group">
                     <%= f.submit 'Filter', class: "btn btn-primary"%>
                 </div>
             <% end %>
         </div>
-        </div>
-</div>
-</div>
-</div>
 
+
+    </div>
+</div>
+</div>
 
         
