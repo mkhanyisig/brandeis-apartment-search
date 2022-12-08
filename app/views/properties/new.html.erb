@@ -93,12 +93,12 @@
                 <%= f.label :additional_info, "Description" %><br>
                 <%= f.text_field :additional_info %> <br>
             </div>
-
+            
             <div class = "form-group">
-                <%= f.label "Upload A Photo Of Your Property" %> <br>
-                <%= f.file_field :image, style: "margin-left:700px" %> <br>
+                <%= f.label "Upload Photos Of Your Property" %> <br>
+                <%= f.file_field :image, :multiple => true, style: "margin-left:700px" %> <br>
             </div>
-
+    
             <div class ="form-group">
                 <%= f.submit 'Create', class: "btn btn-primary" %>
             </div>
@@ -111,5 +111,3 @@
 <br>
 <br>
 <br>
-
-        
