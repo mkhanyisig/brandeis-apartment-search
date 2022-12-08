@@ -1,32 +1,51 @@
 <main role="main">
 <h1 class="applicationIndexHeader"> Welcome to the Brandeis Apartment Search App </h1>
 <%= render "layouts/flash" %>
-  <script src="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/js/swiffy-slider.min.js" crossorigin="anonymous" defer></script>
-  <link href="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/css/swiffy-slider.min.css" rel="stylesheet" crossorigin="anonymous">
-<div class = "carousel">
-  <div class="swiffy-slider slider-item-helper">
-    <ul class="slider-container">
-    <%# show an image of a apartments %>
-        <li><img src="https://images.rentable.co/100459/48348118/large.jpeg" alt="Slide 1"  style = "width: 100%; height: 10%"></li>
-        <li><img src="https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/4068-82/cronins-landing-apartments-exterior" alt="Slide 2" style = "width: 100%; height: 10%" ></li>
-        <li><img src="https://images1.apartments.com/i2/ETy7phrsp8gNGcI3-ro_L-ghbyl00wDermUtPSj4dc4/117/longview-place-waltham-ma-building-photo.jpg" alt="Slide 3"  style = "width: 100%; height: 40%"></li>
-    </ul>
+  <div id="myCarousel" class="carousel slide" data-ride="carousel">
+    <!-- Indicators -->
+    <ol class="carousel-indicators">
+      <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+      <li data-target="#myCarousel" data-slide-to="1"></li>
+      <li data-target="#myCarousel" data-slide-to="2"></li>
+      <li data-target="#myCarousel" data-slide-to="3"></li>
+    </ol>
 
-    <button type="button" class="slider-nav"></button>
-    <button type="button" class="slider-nav slider-nav-next"></button>
+    <!-- Wrapper for slides -->
+    <div class="carousel-inner">
+      <div class="item active">
+        <img src="https://images1.apartments.com/i2/Puk_oq8nwNZ1-FXpPadoiAUrP8M2PGc9dElBjrpLZng/111/cronins-landing-waltham-ma-exterior.jpg" style = "width: 100%; height: 10%" >
+      </div>
 
-    <div class="slider-indicators">
-        <button class="active"></button>
-        <button></button>
-        <button></button>
-    </div>
-</div>
-</div>
+      <div class="item">
+        <img src="https://cdn.vox-cdn.com/thumbor/r-FhVY7Xrnghi4o4Ca05bghopAs=/0x0:1200x798/1200x800/filters:focal(504x303:696x495)/cdn.vox-cdn.com/uploads/chorus_image/image/56834155/merc.0.jpg" style = "width: 100%; height: 10%;" >
+      </div>
     
-   
+      <div class="item">
+        <img src="https://resource.rentcafe.com/image/upload/x_0,y_0/q_auto,f_auto,c_fill,w_576,g_auto/s3/2/70135/ourcommunity-edison-on-the-charles-by-windsor-final_21.jpg" style = "width: 100%; height: 10%">
+      </div>
+      <div class = "item">
+        <img src="https://ssl.cdn-redfin.com/photo/52/mbphoto/426/genMid.72919426_28_0.jpg" style = "width: 100%; height: 10%">
+      </div >
+    </div>
+
+    <!-- Left and right controls -->
+    <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+      <span class="glyphicon glyphicon-chevron-left"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="right carousel-control" href="#myCarousel" data-slide="next">
+      <span class="glyphicon glyphicon-chevron-right"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"> </script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</div>
+
 
 <div class="jumbotron">
-<%# <div class="container"> %>
   <div>
       <h1>
       <br>
@@ -37,7 +56,6 @@
         For many students finding off campus housing can be very diffcult with mutliple different websites and facebook groups as well as potentially scammers and lack of information on landlords. Our app is a centralized platform safe for Brandeis students with verfied housing as well as landlord reviews so you can see what you're getting into Like Rate My Professor.
       </p>
   </div>
-<%# </div> %>
+</div>
 
 </main>
-
