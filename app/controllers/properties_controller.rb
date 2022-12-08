@@ -15,6 +15,7 @@ class PropertiesController < ApplicationController
     def results
         @properties = Property.all
         cur_user
+        @properties = Property.all
         if params[:rent_per_month].present?
             @properties = @properties.where("rent_per_month <= ?", params[:rent_per_month])
         end
@@ -40,35 +41,53 @@ class PropertiesController < ApplicationController
         end
 
         if params[:has_garage_parking].present?
-            @properties = @properties.where("has_garage_parking = ?", params[:has_garage_parking])
-
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("has_garage_parking = ?", params[:has_garage_parking])
+            end
         end
         if params[:has_onstreet_parking].present?
-            @properties = @properties.where("has_onstreet_parking = ?", params[:has_onstreet_parking])
-
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("has_onstreet_parking = ?", params[:has_onstreet_parking])
+            end
         end
         if params[:in_unit_laundry].present?
-            @properties = @properties.where("in_unit_laundry = ?", params[:in_unit_laundry])
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("in_unit_laundry = ?", params[:in_unit_laundry])
+            end
         end
 
         if params[:is_pet_allowed].present?
-            @properties = @properties.where("is_pet_allowed = ?", params[:is_pet_allowed])
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("is_pet_allowed = ?", params[:is_pet_allowed])
+            end
         end
 
         if params[:is_utilities_included].present?
-            @properties = @properties.where("is_utilities_included = ?", params[:is_utilities_included])
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("is_utilities_included = ?", params[:is_utilities_included])
+            end
         end
 
         if params[:is_furnished].present?
-            @properties = @properties.where("is_furnished = ?", params[:is_furnished])
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("is_furnished = ?", params[:is_furnished])
+            end
         end
 
         if params[:is_undergrad_allowed].present?
-            @properties = @properties.where("is_undergrad_allowed = ?", params[:is_undergrad_allowed])
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("is_undergrad_allowed = ?", params[:is_undergrad_allowed])
+            end
         end
 
         if params[:is_graduate_allowed].present?
-            @properties = @properties.where("is_graduate_allowed = ?", params[:is_graduate_allowed])
+            if params[:has_garage_parking] != "Not Specified"
+                @properties = @properties.where("is_graduate_allowed = ?", params[:is_graduate_allowed])
+            end
+        end
+
+        if params[:address].present?
+            @properties = @properties.where("address LIKE ?", "%#{params[:address]}%")
         end
         flash.now[:success] = "Filter applied"
         
