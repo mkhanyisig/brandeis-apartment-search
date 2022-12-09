@@ -4,15 +4,18 @@
 
 /* CSS For Property Listing Page */
 
-
+.bg-image-diy{
+  
+}
 .list-group-flush>.list-group-item {
   border-width: 0 0 0px;
 }
 
 .list-group-item {
   border: 0.2px solid rgba(0,0,0,.125);
-  padding: 0.5rem 0.5rem;
+  padding: 2px 2px;
   text-align: center;
+  font-size: 17px;
 }
 .card-header{
   text-align: center;
@@ -32,6 +35,7 @@
   border-radius: 25px;
   margin-left: 5px;
   margin-right: 5px;
+  margin-bottom: 5px;
   border: none;
   &:hover {
     box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);

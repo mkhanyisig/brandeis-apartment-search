@@ -163,6 +163,8 @@ class PropertiesController < ApplicationController
             redirect_to '/students/inquiries'
             flash.now[:success] = "Property added to wishlist"
         else
+            wishlist= Wishlist.where("property_id = ? AND student_id = ?", params[:property_id], @user.student_id)
+            wishlist.destroy_all
             redirect_to '/students/inquiries'
             flash.now[:danger] = "Property already added to wishlist"
             puts("Property already added to wishlist")

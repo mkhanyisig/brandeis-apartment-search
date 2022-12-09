@@ -1,49 +1,91 @@
-<%# create page for a property information %>
+
 <br>
 <br>
 <br>
-<% if @property.image.attached? %>
-    <%= image_tag @property.image, class: "image" %>
-<% end %>
+<div class = "bg-image-diy">
 
-<p> Address <%= @property.address %> </p>
-<p> Max Occupancy: <%= @property.max_occupancy %> </p>
-<p> Monthly Rent: $<%= @property.rent_per_month %> </p>
-<p> Number of Rooms: <%= @property.number_of_rooms %> </p>
-<p> Number of Bathrooms: <%= @property.number_of_bathrooms %> </p>
-<p> Distance From Campus Walking: <%= @property.time_from_campus_walking %> </p>
-<p> Distance From Campus Driving: <%= @property.time_from_campus_driving %> </p>
-<p> On Street Parking? <%= @property.has_onstreet_parking %> </p>
-<p> Has Garage Parking? <%= @property.has_garage_parking %> </p>
-<p> Has In Unit Laundry? <%= @property.in_unit_laundry %> </p>
-<p> Are Pets Allowed? <%= @property.is_pet_allowed %> </p>
-<p> Are Utilities Included? <%= @property.is_utilities_included %> </p>
-<p> Comes Furnished? <%= @property.is_furnished %> </p>
-<p> Additional Information: <%= @property.additional_info %> </p>
-<p> Landlord Name: <%= @property.landlord.name %> </p>
-<p> Contact Information </p>
-<p> Landlord Email: <%= @property.landlord.email %> </p>
-<p> ______________ <p>
+<div class = "row align-items-center justify-content-center" >
+    <div class = "card" style="width: 700px;">
 
+        <h1 style="padding: 10px;"> Property Information </h1>
+        <% if @property.image.attached? %>
+            <%= image_tag @property.image, class: "image" %>
+        <% end %>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Property</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">Monthly Rent</th>
+                    <th scope="col">Time to Campus(walk)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Info</th>
+                    <td><%= @property.address %></td>
+                    <td>$<%= @property.rent_per_month %></td>
+                    <td><%= @property.time_from_campus_walking %> minutes</td>
+                </tr>
+            </tbody>
+            <thead>
+                <tr>
+                    <th scope="col">Max Occupancy</th>
+                    <th scope="col">Number of Rooms</th>
+                    <th scope="col">Number of Bathrooms</th>
+                    <th scope="col">Time to Campus(drive)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><%= @property.max_occupancy %></th>
+                    <td><%= @property.number_of_rooms %></td>
+                    <td><%= @property.number_of_bathrooms %></td>
+                    <td><%= @property.time_from_campus_driving %> minutes</td>
+                </tr>
+            </tbody>
+            <thead>
+                <tr>
+                <th scope="col">On Street Parking?</th>
+                <th scope="col">>Has Garage Parking?</th>
+                <th scope="col">Has In Unit Laundry?</th>
+                <th scope="col">Are Pets Allowed?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><%= @property.has_onstreet_parking %></td>
+                    <td><%= @property.has_garage_parking %></td>
+                    <td><%= @property.in_unit_laundry %></td>
+                    <td><%= @property.is_pet_allowed %></td>
+                </tr>
+            </tbody>
+        </table>
 
+            
+                <% 
+                @review = Review.where(landlord_id: @property.landlord_id)
+                @review.each do |review| %>
+                    <div class = "card"">
+                        <li class="list-group-item"> Reviewer: <%= review.student.name %> </li>
+                        <li class="list-group-item"> Score: <%=  review.score %> </li>
+                        <li class="list-group-item"> Review:<%= review.review %> </li>
+                        <li class="list-group-item"> ______________ <li class="list-group-item">
+                    </div>
+                <% end %>
 
-<% 
-@review = Review.where(landlord_id: @property.landlord_id)
-@review.each do |review| %>
-    <p> Reviewer: <%= review.student.name %> </p>
-    <p> Score: <%=  review.score %> </p>
-    <p> Review:<%= review.review %> </p>
-    <p> ______________ <p>
-<% end %>
-
-<p>Overall Score: <%= @average_score %> </p>
-
-<% if @user.is_student %>
-    <%= link_to "Back", "/properties", class: "btn btn-info" %>
-    <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-info" %>
-<% else %>
-    <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
-<% end %>
+                <li class="list-group-item">Overall Score: <%= @average_score %> </li>
+            
+                <% if @user.is_student %>
+                    <%= link_to "Back", "/properties", class: "btn btn-info" %>
+                    <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-info" %>
+                <% else %>
+                    <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
+                <% end %>
+            
+    </div>
+</div>
+</div>
 <br>
 <br>
 <br>
