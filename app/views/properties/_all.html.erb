@@ -1,6 +1,6 @@
 <div class="col mr-auto ml-auto">
     <% if @properties.size == 0%>
-        <h1 class="text-center">There are currently no properties, maybe try editing your search?</h1>
+        <h1 class="text-center">There Are Currently No Properties</h1>
     <% else %>
         <div class = "row row-cols-3  align-items-center justify-content-center" >
             <% @properties.each do |property| %>
@@ -52,8 +52,8 @@
                         </div>
                         <% else %>
                         <div class = "col d-flex align-items-center justify-content-center">
-                            <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-primary' %>
-                            <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-primary' %>       
+                            <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-danger'  %>
+                            <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-info' %>       
                             <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
                         </div>
                         <% end %>

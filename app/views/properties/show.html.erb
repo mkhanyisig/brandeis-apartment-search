@@ -9,7 +9,7 @@
 
         <h1 style="padding: 10px;"> Property Information </h1>
         <% if @property.image.attached? %>
-            <%= image_tag @property.image, class: "image" %>
+            <%= image_tag @property.image[0], class: "image" %>
         <% end %>
         <table class="table">
             <thead>
@@ -66,10 +66,10 @@
                 <% 
                 @review = Review.where(landlord_id: @property.landlord_id)
                 @review.each do |review| %>
-                    <div class = "card"">
+                    <div class = "card">
                         <li class="list-group-item"> Reviewer: <%= review.student.name %> </li>
                         <li class="list-group-item"> Score: <%=  review.score %> </li>
-                        <li class="list-group-item"> Review:<%= review.review %> </li>
+                        <li class="list-group-item"> Review: <%= review.review %> </li>
                         <li class="list-group-item"> ______________ <li class="list-group-item">
                     </div>
                 <% end %>
