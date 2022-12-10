@@ -4,15 +4,18 @@
 
 /* CSS For Property Listing Page */
 
-
+.bg-image-diy{
+  
+}
 .list-group-flush>.list-group-item {
   border-width: 0 0 0px;
 }
 
 .list-group-item {
   border: 0.2px solid rgba(0,0,0,.125);
-  padding: 0.5rem 0.5rem;
+  padding: 2px 2px;
   text-align: center;
+  font-size: 17px;
 }
 .card-header{
   text-align: center;
@@ -32,6 +35,7 @@
   border-radius: 25px;
   margin-left: 5px;
   margin-right: 5px;
+  margin-bottom: 5px;
   border: none;
   &:hover {
     box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
@@ -635,8 +639,6 @@ a:link{
   background-color: #104076;
 }
 
-
-
 /* Reviews landlord */
 
 .title {
@@ -680,3 +682,36 @@ a:link{
 .dropdown-review:hover .dropdown-content-review {
   display: block;
 }
+
+.imagelogo {
+  text-align: center;
+  width: 30%;
+  padding-bottom: 1%;
+  height: auto;
+  margin: auto;
+  display: block;
+  border-radius: 10%;
+}
+
+.headingstexts {
+  color: #165a72
+}
+
+.applicationIndexHeader {
+  font-size: 2vw;
+  margin-bottom: 1%;
+}
+
+.description{
+  padding: 1% 7.5% 1% 7.5%;
+}
+
+.carousel {
+  width: 40%;
+  height: 20%;
+  margin: auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+

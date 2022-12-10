@@ -1,13 +1,30 @@
 <% provide(:title, 'All Inquiries') %>
 <h1>All Inquiries</h1>
+<br>
+<div class = "row align-items-center justify-content-center">
 <% if @wishlist %>
-    <% @wishlists.each do |wishlist| %>
-        <div class = "lol" >
-        <p class = "pagination">
-        <h3>property: <%= wishlist.property.address %></h3>
-        <h3>student: <%= get_student_by_id(wishlist.student_id).name %></h3>
-        <h3>student email: <%= get_student_by_id(wishlist.student_id).email %></h3>
-        <%= button_to "Delete Inquiry", action: :delete_inquiry, params: {wishlist_id: wishlist.id},method: :post, class: "btn btn-danger" %>
+    <% @wishlist.each do |wishlist| %>
+        <div class = "card" style="width: 800px;" >
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Address</th>
+                        <th scope="col">Student Name</th>
+                        <th scope="col">Student Email</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><%= wishlist.property.address %></td>
+                        <td><%= get_student_by_id(wishlist.student_id).name %></td>
+                        <td><%= get_student_by_id(wishlist.student_id).email %></td>
+                        <td> <%= button_to "Delete Inquiry", action: :delete_inquiry, params: {wishlist_id: wishlist.id},method: :post, class: "btn btn-danger" %> </td>
+                    </tr>
+                </tbody>
+            </table>
+               
         </div>
     <% end %>
 <% end %>
+</div>

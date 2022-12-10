@@ -59,11 +59,7 @@ class LandlordsController < ApplicationController
     end
     
     def inquiries
-        @properties = Property.where(landlord_id: @user.landlord_id)
-        @properties.each do |property|
-            @wishlists = Wishlist.where(property_id: property.id)
-            @wishlists = @wishlists.where(is_interested: true)
-        end
+        @wishlist = Wishlist.where(is_interested: true).joins(:property).where("properties.landlord_id = ?", @user.landlord_id)
         render 'landlords/inquiry'
     end
 

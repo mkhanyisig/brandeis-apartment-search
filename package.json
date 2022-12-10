@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "stimulus-carousel": "^4.0.0"
+    "stimulus-carousel": "^4.0.0",
+    "swiffy-slider": "^1.6.0"
   }
 }
