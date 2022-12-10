@@ -39,4 +39,3 @@ jobs:
           RAILS_ENV: test
           DISABLE_SPRING: 1
         run: bundle exec rails test
-
