@@ -54,35 +54,59 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><%= @property.has_onstreet_parking %></td>
-                    <td><%= @property.has_garage_parking %></td>
-                    <td><%= @property.in_unit_laundry %></td>
-                    <td><%= @property.is_pet_allowed %></td>
+                    <td><%= @property.has_onstreet_parking? ? "Yes" : "No" %></td>
+                    <td><%= @property.has_garage_parking? ? "Yes" : "No" %></td>
+                    <td><%= @property.in_unit_laundry? ? "Yes" : "No" %></td>
+                    <td><%= @property.is_pet_allowed? ? "Yes" : "No" %></td>
                 </tr>
             </tbody>
         </table>
 
-            
-                <% 
-                @review = Review.where(landlord_id: @property.landlord_id)
-                @review.each do |review| %>
-                    <div class = "card">
-                        <li class="list-group-item"> Reviewer: <%= review.student.name %> </li>
-                        <li class="list-group-item"> Score: <%=  review.score %> </li>
-                        <li class="list-group-item"> Review: <%= review.review %> </li>
-                        <li class="list-group-item"> ______________ <li class="list-group-item">
-                    </div>
-                <% end %>
+        <div class="map-container">
+            <div
+              id="property-info"
+              data-latitude=<% if @property.latitude.nil? %>
+                                  <%=  Geocoder.search(@property.address).first.coordinates[0]%>
+                              <% else %>
+                                  <%= @property.latitude %>
+                              <%end%>
 
-                <li class="list-group-item">Overall Score: <%= @average_score %> </li>
-            
-                <% if @user.is_student %>
-                    <%= link_to "Back", "/properties", class: "btn btn-info" %>
-                    <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-info" %>
-                <% else %>
-                    <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
-                <% end %>
-            
+              data-longitude=<% if @property.longitude.nil? %>
+                                  <%=  Geocoder.search(@property.address).first.coordinates[1]%>
+                              <% else %>
+                                  <%= @property.longitude %>
+                              <%end%>
+              >
+              <h2>Housing Address <%= @property.address %></h2>
+              <br> <h3>Distance from campus: <%= Geocoder::Calculations.distance_between([42.3657,-71.2597], [@property.latitude,@property.longitude]).round(3) %>   miles<h3>
+              <p><b>More info:</b><br><%= @property.additional_info %></p>
+            </div>
+            <div id="map"></div>
+          </div>
+
+          <iframe width="600" height="400" src="//maps.google.com/maps?q=<%= @property.latitude %>,<%= @property.longitude %>&z=15&output=embed"></iframe>
+          <br>
+
+        <%
+        @review = Review.where(landlord_id: @property.landlord_id)
+        @review.each do |review| %>
+            <div class = "card">
+                <li class="list-group-item"> Reviewer: <%= review.student.name %> </li>
+                <li class="list-group-item"> Score: <%=  review.score %> </li>
+                <li class="list-group-item"> Review: <%= review.review %> </li>
+                <li class="list-group-item"> ______________ <li class="list-group-item">
+            </div>
+        <% end %>
+
+        <li class="list-group-item">Overall Score: <%= @average_score %> </li>
+
+        <% if @user.is_student %>
+            <%= link_to "Back", "/properties", class: "btn btn-info" %>
+            <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-info" %>
+        <% else %>
+            <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
+        <% end %>
+
     </div>
 </div>
 </div>
@@ -91,12 +115,3 @@
 <br>
 <br>
 <br>
-
-
-
-
-
-
-
-
-
