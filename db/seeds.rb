@@ -12,12 +12,12 @@ class_standing = ["Freshman", "Sophomore", "Junior", "Senior", "Graduate"]
 for a in 1..200 do
     cur =  rand(0..4)
     Student.create!(name: Faker::Name.name,
-    email: Faker::Internet.email, 
+    email: Faker::Internet.email,
     class_standing: class_standing[cur])
 
 
     Landlord.create!(name: Faker::Name.name,
-        review_overall: Faker::Number.within(range: 1..5), 
+        review_overall: Faker::Number.within(range: 1..5),
         email: Faker::Internet.email)
 
     Property.create!(is_graduate_allowed: Faker::Boolean.boolean,
@@ -36,7 +36,9 @@ for a in 1..200 do
         is_pet_allowed: Faker::Boolean.boolean,
         is_utilities_included: Faker::Boolean.boolean,
         is_furnished: Faker::Boolean.boolean,
-        additional_info: Faker::Lorem.paragraph)
+        additional_info: Faker::Lorem.paragraph,
+        latitude: Geocoder.search(:address).first.coordinates[0],
+        longitude: Geocoder.search(:address).first.coordinates[1])
 
     LeaseRelationship.create!(student_id: Student.all.sample.id,
         property_id: Property.all.sample.id,
@@ -51,11 +53,6 @@ for a in 1..200 do
         student_id: Student.all.sample.id,
         score: Faker::Number.within(range: 1..5),
         review: Faker::Lorem.paragraph)
-    
+
     #Wishlist.create!(student_id: Student.all.sample.id,property_id: Property.all.sample.id, is_interested:Faker::Boolean.boolean(true_ratio: 0.9))
-end 
-
-    
-
-
-
+end

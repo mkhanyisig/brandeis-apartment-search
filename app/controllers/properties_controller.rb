@@ -8,8 +8,12 @@ class PropertiesController < ApplicationController
         @properties = Property.paginate(:page => params[:page], :per_page => 10)
     end
 
-    def cur_user 
+    def cur_user
         @user = User.find_by(id: session[:user_id])
+    end
+
+    def human_boolean(boolean)
+        boolean ? 'Yes' : 'No'
     end
 
     def results
@@ -90,9 +94,9 @@ class PropertiesController < ApplicationController
             @properties = @properties.where("address LIKE ?", "%#{params[:address]}%")
         end
         flash.now[:success] = "Filter applied"
-        
+
     end
-    
+
     def show
         cur_user
         @property = Property.find(params[:id])
@@ -106,19 +110,19 @@ class PropertiesController < ApplicationController
         cur_user
         @landlord = Landlord.find_by(id: @user.landlord_id)
         @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
-        
-    end 
+
+    end
 
     def new
         cur_user
         @property = Property.new
     end
-    
+
     def create
         cur_user
         if !@user.is_student
             @landlord = Landlord.find_by(id: @user.landlord_id)
-        end 
+        end
         @property = Property.new(property_params)
         @property.landlord_id = @landlord.id
         respond_to do |format|
@@ -131,13 +135,13 @@ class PropertiesController < ApplicationController
                 format.json { render json: @property.errors, status: :unprocessable_entity }
             end
         end
-    end 
-    
+    end
+
     def edit
         cur_user
         @property = Property.find(params[:id])
     end
-    
+
     def update
         cur_user
         @property = Property.find(params[:id])
@@ -152,7 +156,7 @@ class PropertiesController < ApplicationController
         end
     end
     end
-    
+
     def add_to_wishlist
         cur_user
         @wishlist = Wishlist.new(property_id: params[:property_id])
@@ -180,9 +184,9 @@ class PropertiesController < ApplicationController
 
     def filter
         cur_user
-    end 
+    end
 
-    private 
+    private
 
     def property_params
         params.permit(:address, :max_occupancy, :rent_per_month, :number_of_rooms, :number_of_bathrooms, :landlord_id, :is_undergrad_allowed, :is_graduate_allowed, :time_from_campus_walking, :time_from_campus_driving, :has_garage_parking, :has_onstreet_parking, :in_unit_laundry, :is_pet_allowed, :is_utilities_included, :is_furnished, :additional_info, image: [])

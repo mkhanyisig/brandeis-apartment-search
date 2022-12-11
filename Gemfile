@@ -24,6 +24,8 @@ gem "faker", "~> 2.18"
 
 gem 'sass-rails'
 
+gem "geocoder"
+
 gem 'kaminari'
 gem 'devise'
 gem 'figaro'
