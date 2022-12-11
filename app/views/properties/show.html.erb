@@ -2,6 +2,36 @@
 <br>
 <br>
 <br>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+.fa {
+  font-size: 25px;
+}
+
+.checked {
+  color: #104076;
+}
+
+.overall {
+  color: orange;
+}
+
+li.borderless { border-top: 0 none;
+    border-left: 0 none;
+    border-right: 0 none;
+    border-bottom: 0 none;
+    list-style-type:none
+ }
+
+ h2.reviewername {
+    color: #104076;
+ }
+</style>
 <div class = "bg-image-diy">
 
 <div class = "row align-items-center justify-content-center" >
@@ -84,27 +114,49 @@
             <div id="map"></div>
           </div>
 
-          <iframe width="600" height="400" src="//maps.google.com/maps?q=<%= @property.latitude %>,<%= @property.longitude %>&z=15&output=embed"></iframe>
+          <iframe width="600" height="400" src="//maps.google.com/maps?q=<%= @property.latitude %>,<%= @property.longitude %>&z=14&output=embed"></iframe>
           <br>
 
         <%
         @review = Review.where(landlord_id: @property.landlord_id)
         @review.each do |review| %>
             <div class = "card">
-                <li class="list-group-item"> Reviewer: <%= review.student.name %> </li>
-                <li class="list-group-item"> Score: <%=  review.score %> </li>
-                <li class="list-group-item"> Review: <%= review.review %> </li>
-                <li class="list-group-item"> ______________ <li class="list-group-item">
+                <li class="list-group-item borderless "><h2 class="reviewername"><b><%= review.student.name %> </b></h2> </li>
+                <li class="list-group-item borderless"><b> Review Score: </b>
+                  <% for i in 1..review.score do %>
+                      <span class="fa fa-star checked"></span>
+                  <% end %>
+                  <% for i in review.score+1..5 do %>
+                      <span class="fa fa-star"></span>
+                  <% end %>
+
+                  <%=  review.score %> of 5
+                </li>
+                <li class="list-group-itemn borderless"> <b>Comment: </b><i>" <%= review.review %> "</i></li>
+
             </div>
         <% end %>
 
-        <li class="list-group-item">Overall Score: <%= @average_score %> </li>
+        <li class="list-group-item">
+            <% if Review.where(landlord_id: @property.landlord_id).size >0 %>
+              <b>Overall Score (<%= Review.where(landlord_id: @property.landlord_id).size %>) :</b>
+              <% for i in 1..@average_score.round() do %>
+                  <span class="fa fa-star overall"></span>
+              <% end %>
+              <% for i in @average_score.round()+1..5 do %>
+                  <span class="fa fa-star"></span>
+              <% end %>
+              <%= @average_score %> of 5
+          <%else%>
+          <b> No Added Reviews for this property</b>
+           <% end %>
+        </li>
 
         <% if @user.is_student %>
-            <%= link_to "Back", "/properties", class: "btn btn-info" %>
-            <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-info" %>
+            <%= link_to "< Back", "/properties", class: "btn btn-primary btn-lg" %>
+            <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-primary btn-lg" %>
         <% else %>
-            <%= link_to "Back", "/properties/list", class: "btn btn-info" %>
+            <%= link_to "< Back", "/properties/list", class: "btn btn-primary btn-lg" %>
         <% end %>
 
     </div>
