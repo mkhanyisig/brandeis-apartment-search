@@ -3,10 +3,13 @@
   .form-control {
     font-size: 1.5rem;
   }
+  .btn-primary{
+    background-color: #104076;
+  }
 </style>
 
 <div class="container">
-    <h1>Sign into your account</h1>
+    <h1>Please login to your account</h1>
     <%= render "layouts/flash" %>
     <%= form_with(scope: :session, url: login_path) do |f| %>
       <div class="card signinCard">
@@ -21,10 +24,10 @@
           </div>
 
           <div class="mb-3">
-            <%= f.submit "Log in", class: "btn btn-primary btn-lg btn-block" %>
+            <%= f.submit "Log in", class: "btn btn-primary btn-lg btn-block colored-button"%>
           </div>
 
-          <p class="signupHint">Don't have an account? <a href="/signup">Register here</a></p>
+          <p class="signupHint">Don't have an account? <a href="/signup" class="register-link">Register here</a></p>
 
         </div> 
       </div>
