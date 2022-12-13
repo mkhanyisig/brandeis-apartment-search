@@ -641,9 +641,6 @@ a:link{
 
 /* Reviews landlord */
 
-.title {
-  padding-top: 60px;
-}
 
 /* The dropdown container */
 .dropdown-review {
@@ -1019,3 +1016,52 @@ a:link{
     min-width:auto;
   }
 }  
+
+.review-card{
+  width: 50%;
+  margin-left: 25%;
+  margin-bottom: 1%;
+  margin-top: 1%;
+}
+
+li.card-item{
+  margin-bottom: 10px;
+}
+
+.review-content{
+  font-size: 15px;
+}
+
+* {
+  box-sizing: border-box;
+
+}
+
+.fa {
+  font-size: 25px;
+  color:	#D3D3D3;
+}
+
+.checked {
+  color: #104076;
+}
+
+.overall {
+  color: orange;
+}
+
+ h2.reviewername {
+    color: #104076;
+ }
+
+.signinCard {
+  margin-top: 5%;
+  width: 50%;
+  margin-left: 25%;
+}
+
+p.signupHint { 
+  color: #393f81;
+  font-size: 1.5rem;
+}
+
