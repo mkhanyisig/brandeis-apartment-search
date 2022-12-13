@@ -91,7 +91,7 @@ class PropertiesController < ApplicationController
         end
 
         if params[:address].present?
-            @properties = @properties.where("address LIKE ?", "%#{params[:address]}%")
+            @properties = @properties.where("address ILIKE ?", "%#{params[:address]}%")
         end
         flash[:success] = "Filter applied"
 
