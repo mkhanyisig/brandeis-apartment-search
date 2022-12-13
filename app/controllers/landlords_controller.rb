@@ -69,20 +69,6 @@ class LandlordsController < ApplicationController
         redirect_to landlords_url, :notice => "Successfully deleted inquiry."
     end
 
-    def check_accessibility
-        @user = User.find_by(id: session[:user_id])
-        if @user
-            if !@user.is_student
-                @landlord = Landlord.find_by(id: @user.id)
-            else
-                redirect_to "/login"
-                flash.now[:warning] = "You are not a landlord"
-            end
-        else
-            redirect_to "/login"
-            flash.now[:warning] = "You are not logged in"
-        end
-    end
 
     def profile
         render 'layouts/landlord_profile'

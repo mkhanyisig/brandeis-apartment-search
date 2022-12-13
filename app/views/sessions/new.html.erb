@@ -7,7 +7,6 @@
 
 <div class="container">
     <h1>Sign into your account</h1>
-    <%= render "layouts/flash" %>
     <%= form_with(scope: :session, url: login_path) do |f| %>
       <div class="card signinCard">
         <div class="card-body">
