@@ -55,7 +55,7 @@ class LandlordsController < ApplicationController
             @reviews = @landlord.reviews.reorder('created_at DESC').paginate(page: params[:page])
         elsif sort_by == 'dateLH'
             @reviews = @landlord.reviews.reorder('created_at ASC').paginate(page: params[:page])    
-        end
+        end 
     end
     
     def inquiries
