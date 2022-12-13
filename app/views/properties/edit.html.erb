@@ -9,9 +9,9 @@
 <br>
 <h1> Edit Your Property </h1>
 
-<div class = "container-fliud">
+<div class = "card">
     <div class = "row justidy-content-center">
-    <div class = "col-8">
+    <div class = "col-12">
 <%= form_with(model: @property) do |f| %>
 
       <div class = "form-group">
@@ -51,43 +51,43 @@
       
       <div class = "form-group">
           <%= f.label :has_garage_parking, "Garage Parking" %><br>
-          <%= f.select :has_garage_parking, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :has_garage_parking, options_for_select([["Not Specified","Not Specified"], ["No", "No"], ["Yes", "Yes"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :has_onstreet_parking, "Street Parking" %><br>
-          <%= f.select :has_onstreet_parking, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :has_onstreet_parking, options_for_select([["Not Specified","Not Specified"], ["No", "No"], ["Yes", "Yes"]]) %> <br>
 
       </div>
 
       <div class = "form-group">
           <%= f.label :is_utilities_included, "Utilities Included" %><br>
-          <%= f.select :is_utilities_included, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :is_utilities_included, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_graduate_allowed, "Are Graduate Students Allowed?" %><br>
-          <%= f.select :is_graduate_allowed, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :is_graduate_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_undergrad_allowed, "Are Undergraduate Students Allowed?" %><br>
-          <%= f.select :is_undergrad_allowed, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :is_undergrad_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_pet_allowed, "Are Pets Allowed?" %><br>
-          <%= f.select :is_pet_allowed, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :is_pet_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :in_unit_laundry, "In-Unit Laundry?"%><br>
-          <%= f.select :in_unit_laundry, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :in_unit_laundry, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
       </div>
 
       <div class = "form-group">
           <%= f.label :is_furnished, "Comes Furnished?" %><br>
-          <%= f.select :is_furnished, options_for_select([["No", "No"], ["Yes", "Yes"]]) %> <br>
+          <%= f.select :is_furnished, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
       </div>
 
       <div class = "form-group">
@@ -97,11 +97,12 @@
 
        <div class = "form-group">
                 <%= f.label "Upload Photos Of Your Property" %> <br>
-                <%= f.file_field :image, :multiple => true, style: "margin-left:700px" %> <br>
+                <%= f.file_field :image, :multiple => true, class: "upload" %> <br>
             </div>
-
-        <%= f.submit 'Update', class: "btn btn-primary"%>
-        <%= link_to "Go Back To Your Properties", "/properties/list", class: "btn btn-danger" %>
+        <div class ="form-group">
+            <%= f.submit 'Update', class: "btn btn-primary"%>
+            <%= link_to "Go Back To Your Properties", "/properties/list", class: "btn btn-danger" %>
+        </div>
       </div>
     <% end %>
 </div>

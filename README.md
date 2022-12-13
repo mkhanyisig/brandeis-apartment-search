@@ -74,6 +74,9 @@ Death to haphazard monkey-patching! Extend Minitest through simple hooks.
 gem "figaro"
 Used to hide senstive information like usernames and passwords and automatically uses a .gitignore so it doesn't appear anywhere online.
 
+gem "geocode"
+Used to find latitude and longitude deatails from property address added to the tables as well, to display accurately on map
+
 **How To Run Test**
 ```
 rail test

@@ -1,5 +1,6 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <% provide(:title, 'All reviews') %>
-<h1 class="title">All reviews</h1>
+<h1 class="title">All Reviews</h1>
 
 <div class="dropdown-review">
   <button>Sort by</button>
@@ -13,11 +14,24 @@
 
 <hr>
 
-<div class="page-container">
-  <div class="row">
-      <div class="list list-row block">
-            <%= render @reviews %>
-      </div>
-      <%= will_paginate @reviews %>
-  </div>
-</div>
+<%@reviews.each do |review| %>
+    <div class = "card review-card">
+        <li class="list-group-item card-item"><h2 class="reviewername"><b><%= review.student.name %> </b></h2> </li>
+        <li class="list-group-item card-item"><b> Review Score: </b>
+          <% for i in 1..review.score do %>
+              <span class="fa fa-star checked"></span>
+          <% end %>
+          <% for i in review.score+1..5 do %>
+              <span class="fa fa-star"></span>
+          <% end %>
+          <%=  review.score %> of 5
+        </li>
+        <li class="list-group-itemn card-item"> 
+            <b class="review-content">Comment: </b><i class="review-content">" <%= review.review %> "</i>
+        </li>
+    </div>
+<% end %>
+
+
+<%= will_paginate @reviews %>
+

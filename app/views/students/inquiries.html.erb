@@ -8,13 +8,13 @@
 <% provide(:title, 'All Inquiries') %>
 
 <div class = "row align-items-center justify-content-center" >
-    <h1>My wishlist</h1>
+    <h1>My Wishlist</h1>
     <% @wishlists.each do |wishlist| %>
         <div class = "card" style="width: 450px;">
         <ul class="list-group list-group-flush">
-            <li class="list-group-item">property: <%= wishlist.property.address %> </li>
-            <li class="list-group-item">landlord: <%= get_landlord_by_id(wishlist).name %> </li>
-            <li class="list-group-item">landlord email: <%= get_landlord_by_id(wishlist).email %> </li>
+            <li class="list-group-item">Property: <%= wishlist.property.address %> </li>
+            <li class="list-group-item">Landlord: <%= get_landlord_by_id(wishlist).name %> </li>
+            <li class="list-group-item">Landlord's Email: <%= get_landlord_by_id(wishlist).email %> </li>
             <li class="list-group-item"><%= button_to "Delete Inquiry", student_delete_inquiry_path, params: {wishlist_id: wishlist.id},method: :post, class: "btn btn-danger" %></li>
             <li class="list-group-item"><%= link_to "View Property", property_path(wishlist.property_id), class: "btn btn-primary" %></li>
         </ul>
