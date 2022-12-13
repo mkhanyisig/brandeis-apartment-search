@@ -7,6 +7,12 @@ class PropertiesController < ApplicationController
         cur_user
         @properties = Property.paginate(:page => params[:page], :per_page => 10)
     end
+    
+    def delete_file
+        file = ActiveStorage::Attachment.find(params[:id])
+        file.purge
+        redirect_back(fallback_location: properties_path)
+      end
 
     def cur_user
         @user = User.find_by(id: session[:user_id])

@@ -5,6 +5,16 @@
         <div class = "row row-cols-3  align-items-center justify-content-center" >
             <% @properties.each do |property| %>
                 <div class = "card" style="width: 350px;">
+                <%  @wishlist = Wishlist.find_by(property_id: property.id) %>
+                <% if @wishlist&.is_interested == true  %>
+                    <% if @user.is_student %>
+                    <%= button_to '<i class="fa fa-star" aria-hidden="true" style= "color: yellow"></i>'.html_safe, {action: :add_to_wishlist, params: {property_id: property.id}, method: :post}, { class: "star-button" }%>
+                    <% end %>
+                <% else %>
+                    <% if @user.is_student %>
+                    <%= button_to '<i class="fa fa-star" aria-hidden="true"></i>'.html_safe, {action: :add_to_wishlist, params: {property_id: property.id}, method: :post}, { class: "star-button" }%>
+                    <% end %>
+                <% end %>
                     <div class = "row-md-4 d-flex align-items-center justify-content-center">
                         <div class = "show_image ">
                             <% img = [] %>
@@ -15,6 +25,7 @@
                                 <script src="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/js/swiffy-slider.min.js" crossorigin="anonymous" defer></script>
                                 <link href="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/css/swiffy-slider.min.css" rel="stylesheet" crossorigin="anonymous">
                                 <div class="swiffy-slider">
+
                                 <ul class="slider-container">
                                 <% img.each do |photo|%>
                                 <li><%= link_to image_tag(photo, class: "show_image") %></li>
@@ -34,7 +45,7 @@
                                 </div>
                             </div>
                             <% else %>
-                                <%= image_tag "invalid.jpg", class: "show_image" %>
+                                <%= image_tag "https://images1.apartments.com/i2/jtBZFkZKjuVGTzTo6b3YdIHmCCuIxJUTlUbXxLxR2Wg/111/currents-on-the-charles-waltham-ma-primary-photo.jpg", class: "show_image" %>
                             <% end %>
                         </div>
                     </div>
@@ -48,7 +59,6 @@
                          <% if @user.is_student %>
                         <div class = "col d-flex align-items-center justify-content-center">       
                             <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
-                            <%= button_to "Add to Wishlist", action: :add_to_wishlist, params: {property_id: property.id}, method: :post%>
                         </div>
                         <% else %>
                         <div class = "col d-flex align-items-center justify-content-center">

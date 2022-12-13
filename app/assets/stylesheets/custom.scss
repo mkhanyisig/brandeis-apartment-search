@@ -1,6 +1,7 @@
 
 @import "bootstrap-sprockets";
 @import "bootstrap";
+@import "font-awesome";
 
 /* CSS For Property Listing Page */
 
@@ -1090,4 +1091,13 @@ h1.page-title {
 
 .homepage-slide {
   margin-bottom: 1%;
+}
+
+.star-button{
+  border: none;
+  background-color: transparent;
+  position: absolute;
+  margin-left: 35%;
+  margin-top: 2%;
+  z-index: 3;
 }
