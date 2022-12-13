@@ -91,9 +91,9 @@ class PropertiesController < ApplicationController
         end
 
         if params[:address].present?
-            @properties = @properties.where("address LIKE ?", "%#{params[:address]}%")
+            @properties = @properties.where("address ILIKE ?", "%#{params[:address]}%")
         end
-        flash.now[:success] = "Filter applied"
+        flash[:success] = "Filter applied"
 
     end
 
@@ -128,7 +128,7 @@ class PropertiesController < ApplicationController
         respond_to do |format|
             if @property.save
                 format.html { redirect_to "/properties/list" }
-                flash.now[:success] = "Property created"
+                flash[:success] = "Property created"
                 format.json { render :list, status: :created, location: @property }
             else
                 format.html { render :create }
@@ -148,7 +148,7 @@ class PropertiesController < ApplicationController
         respond_to do |format|
         if @property.update(property_params_update)
             format.html { redirect_to "/properties/list" }
-            flash.now[:alert] = "Property updated"
+            flash[:alert] = "Property updated"
             format.json { render :edit, status: :ok, location: @property }
         else
             format.html { render :edit }
@@ -159,26 +159,25 @@ class PropertiesController < ApplicationController
 
     def add_to_wishlist
         cur_user
+        wishlist= Wishlist.where("property_id = ? AND student_id = ? AND is_interested = FALSE", params[:property_id], @user.student_id)
+        wishlist.destroy_all
         @wishlist = Wishlist.new(property_id: params[:property_id])
         @wishlist.student_id = @user.student_id
         @wishlist.is_interested = true
         UserMailer.inquiry_email(@user, @wishlist).deliver_now
         if @wishlist.save
+            flash[:success] = "Property added to wishlist"
             redirect_to '/students/inquiries'
-            flash.now[:success] = "Property added to wishlist"
         else
-            wishlist= Wishlist.where("property_id = ? AND student_id = ?", params[:property_id], @user.student_id)
-            wishlist.destroy_all
+            flash[:danger] = "Property already added to wishlist"
             redirect_to '/students/inquiries'
-            flash.now[:danger] = "Property already added to wishlist"
-            puts("Property already added to wishlist")
         end
     end
 
     def destroy
         @property = Property.find(params[:id])
         @property.destroy
-        flash.now[:danger] = "Property deleted"
+        flash[:danger] = "Property deleted"
         redirect_to "/properties/list"
     end
 
