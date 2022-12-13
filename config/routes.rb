@@ -15,6 +15,7 @@ Rails.application.routes.draw do
     end
     member do
       get "details"
+      delete :delete_file
     end
   end
   resources :properties
