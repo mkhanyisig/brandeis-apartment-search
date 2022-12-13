@@ -29,6 +29,9 @@ gem "geocoder"
 gem 'kaminari'
 gem 'devise'
 gem 'figaro'
+gem "font-awesome-sass", "~> 6.2.1"
+
+
 
 
 
