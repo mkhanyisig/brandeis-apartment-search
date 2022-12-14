@@ -15,20 +15,20 @@
         <% if !logged_in? %>
               <li><a class="headingstext" href="/login" >Login</a></li>
               <li><a class="headingstext" href="/signup" >Sign Up</a></li>
-              <li><a class="headingstext" href="/static_pages/about" >About</a></li>
+              <li><a class="headingstext" href="/static_pages/about" >About </a> </li>
         <% else %>
             <% if @user.is_student? %>
               <li><a class="headingstext" href="/reviews" >My Reviews</a></li>
               <li><a class="headingstext" href="/students/inquiries" >WishList</a></li>
               <li><a class="headingstext" href="/properties" >All Properties</a></li>
-              <li><a class="headingstext" href="/static_pages/about" >About</a></li>
+              <li><a class="headingstext" href="/static_pages/about" >About </a></li>
               <li><a class="headingstext" href="/logout" >Logout</a></li>
             <% else %>
               <li><a class="headingstext" href="/landlord/reviews" >Reviews Of Properties</a></li>
               <li><a class="headingstext" href="/landlords/inquiries" >Inquiries</a></li>
               <li><a class="headingstext" href="/properties/list" >Your Properties</a></li>
               <li><a class="headingstext" href="/properties/new" >Create New Property</a></li>
-              <li><a class="headingstext" href="/static_pages/about" >About</a></li>
+              <li><a class="headingstext" href="/static_pages/about" >About </a> </li>
               <li><a class="headingstext" href="/logout" >Logout</a></li>
 
         <% end %>
