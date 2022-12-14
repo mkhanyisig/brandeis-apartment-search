@@ -1,92 +1,106 @@
 
-
+<style>
+  .form-control {
+    font-size: 1.5rem;
+  }
+  .btn-primary{
+    background-color: #104076;
+  }
+  .select-box{
+    font-size: 1.5rem;
+  }
+</style>
 
 <div class = "col">
-<div class = "card">
+<div class = "">
     <div class = "row justidy-content-center">
         <div class="card-header">
-            Filter
+            <span class="filter-label">Advanced Filter <%= link_to image_tag("filter.png") %></span>
         </div> 
 
         <div class ="row justidy-content-center">
             <%= form_with url: '/properties/results', method: :get do |f| %>
-                <div class = "form-group">
-                    <%= f.label :max_occupancy, "Max Occupancy" %><br>
-                    <%= f.number_field :max_occupancy %> <br>
-                </div>
+                <div class="card signinCard">
+                    <div class="card-body">
+                        <div class = "form-group">
+                            <%= f.label :max_occupancy, "Max Occupancy", {class: "signup-label"} %><br>
+                            <%= f.number_field :max_occupancy, {class: "form-control", placeholder: "e.g. 4"} %>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :rent_per_month, "Monthy Rent"%><br>
-                    <%= f.number_field :rent_per_month %> <br>
-                </div>
-                <div class = "form-group">
-                    <%= f.label :number_of_rooms, "Avaliable Rooms" %><br>
-                    <%= f.number_field :number_of_rooms %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :rent_per_month, "Monthy Rent ($)", {class: "signup-label"}%><br>
+                            <%= f.number_field :rent_per_month, {class: "form-control", placeholder: "e.g. 1000"} %> <br>
+                        </div>
+                        <div class = "form-group">
+                            <%= f.label :number_of_rooms, "Avaliable Rooms", {class: "signup-label"} %><br>
+                            <%= f.number_field :number_of_rooms, {class: "form-control", placeholder: "e.g. 2"}%> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :number_of_bathrooms, "Number of Bathrooms" %><br>
-                    <%= f.number_field :number_of_bathrooms %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :number_of_bathrooms, "Number of Bathrooms", {class: "signup-label"} %><br>
+                            <%= f.number_field :number_of_bathrooms, {class: "form-control", placeholder: "e.g. 2"} %> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :time_from_campus_walking, "Time Walking From Campus" %><br>
-                    <%= f.number_field :time_from_campus_walking %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :time_from_campus_walking, "Time Walking From Campus (min)", {class: "signup-label"} %><br>
+                            <%= f.number_field :time_from_campus_walking, {class: "form-control", placeholder: "e.g. 20"} %> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :time_from_campus_driving, "Time Driving From Campus" %><br>
-                    <%= f.number_field :time_from_campus_driving %> <br>
-                </div>    
-                
+                        <div class = "form-group">
+                            <%= f.label :time_from_campus_driving, "Time Driving From Campus (min)", {class: "signup-label"} %><br>
+                            <%= f.number_field :time_from_campus_driving, {class: "form-control", placeholder: "e.g. 15"} %> <br>
+                        </div>    
+                        
 
-                <div class = "form-group">
-                    <%= f.label :has_garage_parking, "Garage Parking" %><br>
-                    <%= f.select :has_garage_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]])%> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :has_garage_parking, "Garage Parking", {class: "signup-label"} %><br>
+                            <%= f.select :has_garage_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]), {}, {class: "select-box"}%> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :has_onstreet_parking, "Street Parking" %><br>
-                    <%= f.select :has_onstreet_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
+                        <div class = "form-group">
+                            <%= f.label :has_onstreet_parking, "Street Parking", {class: "signup-label"}%><br>
+                            <%= f.select :has_onstreet_parking, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]), {}, {class: "select-box"} %> <br>
 
-                </div>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :is_utilities_included, "Utilities Included" %><br>
-                    <%= f.select :is_utilities_included, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]])%> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :is_utilities_included, "Utilities Included", {class: "signup-label"} %><br>
+                            <%= f.select :is_utilities_included, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]), {}, {class: "select-box"}%> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :is_graduate_allowed, "Are Graduate Students Allowed?" %><br>
-                    <%= f.select :is_graduate_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :is_graduate_allowed, "Are Graduate Students Allowed?", {class: "signup-label"} %><br>
+                            <%= f.select :is_graduate_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]), {}, {class: "select-box"} %> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :is_undergrad_allowed, "Are Undergraduate Students Allowed?" %><br>
-                    <%= f.select :is_undergrad_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :is_undergrad_allowed, "Are Undergraduate Students Allowed?", {class: "signup-label"} %><br>
+                            <%= f.select :is_undergrad_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]), {}, {class: "select-box"} %> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :is_pet_allowed, "Are Pets Allowed?" %><br>
-                    <%= f.select :is_pet_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :is_pet_allowed, "Are Pets Allowed?", {class: "signup-label"} %><br>
+                            <%= f.select :is_pet_allowed, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]), {}, {class: "select-box"} %> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :in_unit_laundry, "In-Unit Laundry?"%><br>
-                    <%= f.select :in_unit_laundry, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]) %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :in_unit_laundry, "In-Unit Laundry?", {class: "signup-label"}%><br>
+                            <%= f.select :in_unit_laundry, options_for_select([["Not Specified","Not Specified"],["No", "No"],["Yes", "Yes"]]), {}, {class: "select-box"} %> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :is_furnished, "Comes Furnished?" %><br>
-                    <%= f.select :is_furnished, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]) %> <br>
-                </div>
+                        <div class = "form-group">
+                            <%= f.label :is_furnished, "Comes Furnished?", {class: "signup-label"} %><br>
+                            <%= f.select :is_furnished, options_for_select([["Not Specified","Not Specified"],["No", "No"], ["Yes", "Yes"]]), {}, {class: "select-box"} %> <br>
+                        </div>
 
-                <div class = "form-group">
-                    <%= f.label :address, "Address" %><br>
-                    <%= f.text_field :address %> <br> 
-                </div>
-                <div class = "form-group">
-                    <%= f.submit 'Filter', class: "btn btn-primary"%>
+                        <div class = "form-group">
+                            <%= f.label :address, "Address", {class: "signup-label"} %><br>
+                            <%= f.text_area :address, {class: "form-control", placeholder: "e.g. 10 Main Street"} %> <br> 
+                        </div>
+                        <div class = "form-group">
+                            <%= f.submit 'Apply', class: "btn btn-primary btn-lg btn-block colored-button"%>
+                        </div>
+                    </div>
                 </div>
             <% end %>
         </div>
