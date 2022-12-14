@@ -4,12 +4,16 @@
     <% else %>
         <div class = "row row-cols-3  align-items-center justify-content-center" >
             <% @properties.each do |property| %>
-                <div class = "card" style="width: 350px;">
+                <div class = "card" style="width: 350px; margin-right: 3%; margin-bottom: 1.5%; border-radius: 1.5rem;">
                 <%  @wishlist = Wishlist.find_by(property_id: property.id) %>
-                <% if @wishlist&.is_interested == true %>
+                <% if @wishlist&.is_interested == true  %>
+                    <% if @user.is_student %>
                     <%= button_to '<i class="fa fa-star" aria-hidden="true" style= "color: yellow"></i>'.html_safe, {action: :add_to_wishlist, params: {property_id: property.id}, method: :post}, { class: "star-button" }%>
+                    <% end %>
                 <% else %>
+                    <% if @user.is_student %>
                     <%= button_to '<i class="fa fa-star" aria-hidden="true"></i>'.html_safe, {action: :add_to_wishlist, params: {property_id: property.id}, method: :post}, { class: "star-button" }%>
+                    <% end %>
                 <% end %>
                     <div class = "row-md-4 d-flex align-items-center justify-content-center">
                         <div class = "show_image ">
@@ -47,28 +51,28 @@
                     </div>
                     <div class = "row d-flex align-items-center justify-content-center">
                         <ul class="list-group list-group-flush">
-                            <li class="list-group-item">Address:  <%= property.address  %></li>
+                            <li class="list-group-item"><%= link_to image_tag("map.png") %>  <%= property.address  %></li>
                             <li class="list-group-item">Monthly Rent: $<%= property.rent_per_month %></li>
                             <li class="list-group-item">Number of Rooms: <%= property.number_of_rooms%></li>
                             <li class="list-group-item">Number of Bathrooms: <%= property.number_of_bathrooms %></li>
                         </ul>
                          <% if @user.is_student %>
-                        <div class = "col d-flex align-items-center justify-content-center">       
+                        <div class = "col d-flex align-items-center justify-content-center">
                             <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
                         </div>
                         <% else %>
                         <div class = "col d-flex align-items-center justify-content-center">
                             <%= button_to 'Destroy', property_path(property), method: :delete, class: 'btn btn-danger'  %>
-                            <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-info' %>       
-                            <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
+                            <%= button_to 'Edit', edit_property_path(property), method: :get, class: 'btn btn-info' %>
+                            <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %>
                         </div>
                         <% end %>
 
 
-                        
+
                     </div>
                 </div>
-                    
+
 
             <% end %>
         </div>

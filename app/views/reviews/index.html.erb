@@ -1,10 +1,40 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+* {
+  box-sizing: border-box;
+
+}
+
+.fa {
+  font-size: 25px;
+  color:	#D3D3D3;
+}
+
+.checked {
+  color: #104076;
+}
+
+.overall {
+  color: orange;
+}
+
+li.borderless { border-top: 0 none;
+    border-left: 0 none;
+    border-right: 0 none;
+    border-bottom: 0 none;
+    list-style-type:none
+ }
+
+ h2.reviewername {
+    color: #104076;
+ }
+</style>
 <h1 class="page-title"> My Reviews </h1>
 
 <%@reviews.each do |review| %>
     <div class = "card review-card">
-        <li class="list-group-item card-item"><h2 class="reviewername"><b>Landlord: <%= review.landlord.name %> </b></h2> </li>
-        <li class="list-group-item card-item"><b> Review Score: </b>
+        <li class="list-group-item card-item borderless"><h2 class="reviewername"><b>Landlord: <%= review.landlord.name %> </b></h2> </li>
+        <li class="list-group-item card-item borderless"><b> Review Score: </b>
           <% for i in 1..review.score do %>
               <span class="fa fa-star checked"></span>
           <% end %>
@@ -13,7 +43,7 @@
           <% end %>
           <%=  review.score %> of 5
         </li>
-        <li class="list-group-itemn card-item"> 
+        <li class="list-group-itemn card-item borderless">
             <b class="review-content">Comment: </b><i class="review-content">" <%= review.review %> "</i>
         </li>
     </div>

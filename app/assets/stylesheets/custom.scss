@@ -42,7 +42,6 @@
     box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.4);
   }
   a {
-    color: initial;
     &:hover {
       text-decoration: initial;
     }
@@ -105,6 +104,7 @@ footer {
   padding-top: 5px;
   border-top: 1px solid #eaeaea;
   color: #777;
+  z-index: 3;
 }
 
 footer a {
@@ -1072,6 +1072,12 @@ p.user-type {
 
 .signup-label {
   font-size: 1.5rem;
+  font-weight: 100;
+}
+
+.filter-label {
+  font-size: 2.4rem;
+  font-weight: 150;
 }
 
 a.register-link{
@@ -1085,7 +1091,7 @@ a.create-property-button {
 
 h1.page-title {
   font-family: 'Crimson Text', serif;
-  font-size: 2vw;
+  font-size: 2.5vw;
   margin-bottom: 1%;
 }
 
