@@ -110,7 +110,8 @@ li.borderless { border-top: 0 none;
                               <%end%>
               >
               <h2>Housing Address <%= @property.address %></h2>
-              <br> <h3>Distance from campus: <%= Geocoder::Calculations.distance_between([42.3657,-71.2597], [@property.latitude,@property.longitude]).round(3) %>   miles<h3>
+              <br> <b>  Driving distance from campus <%= link_to image_tag("route.png") %>: <%= Geocoder::Calculations.distance_between([42.3657,-71.2597], [@property.latitude,@property.longitude]).round(3) %>   miles</b>
+              <br> <b>  Walking distance from campus <%= link_to image_tag("walking.png") %>: <%= @property.time_from_campus_walking %> mins</b>
               <p><b>More info:</b><br><%= @property.additional_info %></p>
             </div>
             <div id="map"></div>
