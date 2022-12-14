@@ -154,7 +154,7 @@ class PropertiesController < ApplicationController
         respond_to do |format|
         if @property.update(property_params_update)
             format.html { redirect_to "/properties/list" }
-            flash[:alert] = "Property updated"
+            flash[:success] = "Property updated"
             format.json { render :edit, status: :ok, location: @property }
         else
             format.html { render :edit }
