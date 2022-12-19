@@ -8,6 +8,8 @@ Trello Link: https://trello.com/b/9N1LRoab/brandeis-apartment-search
 
 Heroku Link: https://blooming-waters-59803.herokuapp.com/
 
+Final report: https://docs.google.com/document/d/1yB4uRmflaGeEVtXM03kt3Vfbp39OUepJd3cXzTdBZmk/edit
+
 URLS/Routes: 
 /properties
 /properties/list
