@@ -10,6 +10,8 @@ Heroku Link: https://blooming-waters-59803.herokuapp.com/
 
 Final report: https://docs.google.com/document/d/1yB4uRmflaGeEVtXM03kt3Vfbp39OUepJd3cXzTdBZmk/edit
 
+logo: https://github.com/JohnLervandal/brandeis_apartment_search/blob/main/app/assets/images/brandeis-apartment-logo.png
+
 URLS/Routes: 
 /properties
 /properties/list
