@@ -1,6 +1,6 @@
 name: Brandeis Apartment Search
 
-blurb: Off-Campus Housing site for Brandeis Studens
+blurb: Off-Campus Housing site for Brandeis Students
 
 course: CS166B
 
