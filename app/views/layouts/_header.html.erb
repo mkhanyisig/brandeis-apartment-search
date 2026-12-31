@@ -17,7 +17,7 @@
               <li><a class="headingstext" href="/signup" >Sign Up</a></li>
               <li><a class="headingstext" href="/static_pages/about" >About </a> </li>
         <% else %>
-            <% if current_user.is_student? %>
+            <% if @user.is_student? %>
               <li><a class="headingstext" href="/reviews" >My Reviews</a></li>
               <li><a class="headingstext" href="/students/inquiries" >WishList</a></li>
               <li><a class="headingstext" href="/properties" >All Properties</a></li>

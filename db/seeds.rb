@@ -5,6 +5,12 @@
 #
 # Safe to run more than once: records are found by a stable key and only
 # created when missing, so existing rows are never overwritten.
+#
+# Demo logins (fictional accounts, documented in the README):
+#   student:  demo_student  / brandeis-demo
+#   landlord: demo_landlord / brandeis-demo
+
+demo_password = "brandeis-demo"
 
 landlord_rows = [
   { name: "Maple Demo Rentals",       email: "maple.rentals@example.test" },
@@ -95,6 +101,27 @@ ActiveRecord::Base.transaction do
     end
   end
 
+  # Wishlist interest from the demo student, so the student's WishList and
+  # the landlord's Inquiries pages have something to show.
+  [0, 4].each do |index|
+    property = Property.find_by!(address: property_rows.fetch(index)[:address])
+    Wishlist.find_or_create_by!(student: students.first, property: property) { |w| w.is_interested = true }
+  end
+
+  User.find_or_create_by!(username: "demo_student") do |user|
+    user.email = "demo.student@example.test"
+    user.password = demo_password
+    user.is_student = true
+    user.student = students.first
+  end
+
+  User.find_or_create_by!(username: "demo_landlord") do |user|
+    user.email = "demo.landlord@example.test"
+    user.password = demo_password
+    user.is_student = false
+    user.landlord = landlords.first
+  end
+
   landlords.each do |landlord|
     average = landlord.reviews.average(:score)
     landlord.update!(review_overall: average.round(1).to_s) if average && landlord.review_overall.blank?
@@ -102,4 +129,4 @@ ActiveRecord::Base.transaction do
 end
 
 puts "Demo seed data: #{Landlord.count} landlords, #{Student.count} students, " \
-     "#{Property.count} properties, #{Review.count} reviews."
+     "#{Property.count} properties, #{Review.count} reviews, #{User.count} logins."

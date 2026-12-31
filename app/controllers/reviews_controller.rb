@@ -22,11 +22,9 @@ class ReviewsController < ApplicationController
 
   def index
     @user = User.find_by(id: session[:user_id])
-    if @user&.is_student
+    if @user.is_student
       @student = Student.find(@user.student_id)
       @reviews = @student.reviews.paginate(page: params[:page])
-    else
-      @reviews = Review.includes(:landlord).paginate(page: params[:page])
     end
   end
 

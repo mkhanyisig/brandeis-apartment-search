@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="Sample listing, no photo">
-  <rect width="400" height="260" fill="#e9eef5"/>
-  <path d="M200 70 120 135h20v65h40v-40h40v40h40v-65h20z" fill="#104076" opacity=".35"/>
-  <text x="200" y="232" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#104076">Sample listing · no photo</text>
-</svg>

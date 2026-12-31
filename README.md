@@ -1,5 +1,18 @@
 ### Brandeis Apartment Search
 
+> **Hosted demo (`demo` branch).** A working snapshot of the 2022 class project, kept as close to the original as practical. `main` is the untouched class submission.
+>
+> - **Demo logins** (fictional accounts):
+>   - student: `demo_student` / `brandeis-demo`
+>   - landlord: `demo_landlord` / `brandeis-demo`
+> - **Data:** all landlords, students, properties and reviews are fictional seed data (`db/seeds.rb`).
+> - **Read-only:** sign-up, posting, editing, reviews, wishlist changes and uploads are refused, and the app shows a message instead (`lib/read_only_demo.rb`). Email is turned off.
+> - **Changes from `main`:**
+>   - Ruby 3.4 / Rails 8.1;
+>   - offline seeds;
+>   - no network geocoding, using stored coordinates;
+>   - dead image links pointed at the team's copies in `app/assets/images`.
+
 Summary: Brandeis Apartment Search is a two-sided platform where both landlords can post their listing to specifcally Brandeis students and Brandeis students can find housing near campus. For many students finding off campus housing can be very diffcult with mutliple different websites and facebook groups as well as potentially scammers and lack of information on landlords. We want to create a centralized platform safe for Brandeis students with verfied housing as well as landlord reviews so people can see what they're getting into.
 
 Features: Postings Properties, Filtering(Price, Bedrooms, Bathrooms, In-Laundry Unit, Distance to Campus, etc), Log-In/Sign-Up, WishList, (CRM) - Tenant & Landlord Dashboard. Landlord Reviews (Rate My Professor for landlords), Mailing feature on sign-up and 

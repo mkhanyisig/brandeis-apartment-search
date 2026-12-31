@@ -5,7 +5,7 @@
         <div class = "row row-cols-3  align-items-center justify-content-center" >
             <% @properties.each do |property| %>
                 <div class = "card" style="width: 350px; margin-right: 3%; margin-bottom: 1.5%; border-radius: 1.5rem;">
-                <% if @user&.is_student %>
+                <% if @user.is_student %>
                     <% if check_wishlist(property.id) %>   
                         <%= button_to '<i class="fa fa-star" aria-hidden="true" style= "color: yellow"></i>'.html_safe, {action: :add_to_wishlist, params: {property_id: property.id}, method: :post}, { class: "star-button" }%>
                     <% else %>
@@ -42,7 +42,7 @@
                                 </div>
                             </div>
                             <% else %>
-                                <%= image_tag "property-placeholder.svg", class: "show_image", alt: "Sample listing (no photo)" %>
+                                <%= image_tag "prop1.jpg", class: "show_image" %>
                             <% end %>
                         </div>
                     </div>
@@ -53,7 +53,7 @@
                             <li class="list-group-item">Number of Rooms: <%= property.number_of_rooms%></li>
                             <li class="list-group-item">Number of Bathrooms: <%= property.number_of_bathrooms %></li>
                         </ul>
-                         <% if @user.nil? || @user.is_student %>
+                         <% if @user.is_student %>
                         <div class = "col d-flex align-items-center justify-content-center">
                             <%= link_to "Details", property_path(property), method: :show, class: "btn btn-primary" %> 
                         </div>
