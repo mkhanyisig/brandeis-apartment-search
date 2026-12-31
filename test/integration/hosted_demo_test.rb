@@ -30,7 +30,7 @@ class HostedDemoTest < ActionDispatch::IntegrationTest
   def assert_refused
     assert_response :see_other
     follow_redirect!
-    assert_match ReadOnlyDemo::MESSAGE, response.body
+    assert_select ".alert-warning", ReadOnlyDemo::MESSAGE
   end
 
   # Navigation
