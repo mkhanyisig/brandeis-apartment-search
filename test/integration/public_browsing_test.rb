@@ -1,6 +1,8 @@
 require "test_helper"
 
 class PublicBrowsingTest < ActionDispatch::IntegrationTest
+  # Note: `properties_path` points at /properties/new in this app, because the
+  # collection route `post "new"` claims that name first. Use the literal path.
   setup do
     @landlord = landlords(:john)
     @property = properties(:first_property)
@@ -17,12 +19,12 @@ class PublicBrowsingTest < ActionDispatch::IntegrationTest
   end
 
   test "demo banner appears on other pages too" do
-    get properties_path
+    get "/properties"
     assert_select ".demo-banner", 1
   end
 
   test "property listings render for visitors without landlord controls" do
-    get properties_path
+    get "/properties"
     assert_response :success
     assert_select "h1", /Available Properties/
     assert_match @property.address, response.body
@@ -31,7 +33,7 @@ class PublicBrowsingTest < ActionDispatch::IntegrationTest
   end
 
   test "property listings use a local placeholder instead of a real listing photo" do
-    get properties_path
+    get "/properties"
     assert_no_match "apartments.com", response.body
     assert_select "img[alt=?]", "Sample listing (no photo)"
   end
@@ -146,7 +148,7 @@ class PublicBrowsingTest < ActionDispatch::IntegrationTest
     NetworkGuard.block do
       get property_path(@property)
       get property_path(@mapped)
-      get properties_path
+      get "/properties"
     end
     assert_response :success
     assert_empty NetworkGuard.attempts

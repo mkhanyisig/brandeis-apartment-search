@@ -34,7 +34,7 @@ class DemoSeedsTest < ActiveSupport::TestCase
 
   test "seeds can run again without duplicating records" do
     load_seeds
-    assert_no_difference -> { [Landlord.count, Student.count, Property.count, Review.count] } do
+    assert_no_difference [-> { Landlord.count }, -> { Student.count }, -> { Property.count }, -> { Review.count }] do
       load_seeds
     end
   end
