@@ -1,15 +1,19 @@
 name: main
-on: 
+on:
   push:
     branches:
       - main
+      - demo
+  pull_request:
+    branches:
+      - demo
   
 jobs:
   test:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:12
+        image: postgres:16
         ports: ['5432:5432']
         env:
           POSTGRES_DB: postgres
@@ -17,7 +21,7 @@ jobs:
           POSTGRES_USER: postgres
     steps:
       - name: Checkout repo
-        uses: actions/checkout@main
+        uses: actions/checkout@v4
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
       - name: Install dependencies
