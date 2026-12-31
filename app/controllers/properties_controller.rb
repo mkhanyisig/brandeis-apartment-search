@@ -1,7 +1,7 @@
 class PropertiesController < ApplicationController
     include ApplicationHelper
     #before_action :set_property, only: %i[:show, :destroy]
-    before_action :check_accessibility_landlord, only: [:create]
+    before_action :check_accessibility_landlord, only: [:create, :list]
     before_action :check_accessibility_student, only: [:add_to_wishlist]
     def index
         cur_user
@@ -113,9 +113,7 @@ class PropertiesController < ApplicationController
     end
 
     def list
-        cur_user
-        @landlord = Landlord.find_by(id: @user.landlord_id)
-        @properties = Property.where("landlord_id = ?", "#{@landlord.id}")
+        @properties = @landlord ? Property.where(landlord_id: @landlord.id) : Property.none
 
     end
 

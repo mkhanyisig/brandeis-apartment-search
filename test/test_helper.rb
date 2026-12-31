@@ -2,6 +2,7 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 require "minitest/reporters"
+require_relative "support/network_guard"
 Minitest::Reporters.use!
 
 class ActiveSupport::TestCase
@@ -12,4 +13,10 @@ class ActiveSupport::TestCase
   fixtures :all
 
   # Add more helper methods to be used by all tests here...
+end
+
+class ActionDispatch::IntegrationTest
+  def log_in_as(user, password: "password")
+    post login_path, params: { session: { username: user.username, password: password } }
+  end
 end

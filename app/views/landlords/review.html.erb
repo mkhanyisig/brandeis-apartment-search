@@ -1,14 +1,14 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <% provide(:title, 'All reviews') %>
-<h1 class="page-title">All Reviews</h1>
+<h1 class="page-title"><%= @landlord ? "Reviews of #{@landlord.name}" : "All Reviews" %></h1>
 
 <div class="dropdown-review">
   <button>Sort by</button>
   <div class="dropdown-content-review">
-    <%= link_to "Score: High to Low", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "scoreHL")%>
-    <%= link_to "Score: Low to High", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "scoreLH")%>
-    <%= link_to "Date: Most Recent", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "dateHL")%>
-    <%= link_to "Date: Least Recent", reviews_of_landlord_path(:id => @landlord.id, :sort_by => "dateLH")%>
+    <%= link_to "Score: High to Low", reviews_of_landlord_path(:id => @landlord&.id, :sort_by => "scoreHL")%>
+    <%= link_to "Score: Low to High", reviews_of_landlord_path(:id => @landlord&.id, :sort_by => "scoreLH")%>
+    <%= link_to "Date: Most Recent", reviews_of_landlord_path(:id => @landlord&.id, :sort_by => "dateHL")%>
+    <%= link_to "Date: Least Recent", reviews_of_landlord_path(:id => @landlord&.id, :sort_by => "dateLH")%>
   </div>
 </div>
 

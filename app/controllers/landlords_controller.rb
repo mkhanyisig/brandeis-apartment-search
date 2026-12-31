@@ -43,19 +43,24 @@ class LandlordsController < ApplicationController
 
     def review
         @user = User.find_by(id: session[:user_id])
-        @landlord = Landlord.find(@user.landlord_id)
+        if params[:id].present?
+            @landlord = Landlord.find(params[:id])
+        elsif @user && !@user.is_student
+            @landlord = Landlord.find_by(id: @user.landlord_id)
+        end
+        reviews = @landlord ? @landlord.reviews : Review.all
+        reviews = reviews.includes(:student)
         sort_by = params[:sort_by]
-        if not sort_by
-            @reviews = @landlord.reviews.paginate(page: params[:page])
-        elsif sort_by == 'scoreHL'
-            @reviews = @landlord.reviews.reorder('score DESC').paginate(page: params[:page])
+        if sort_by == 'scoreHL'
+            reviews = reviews.reorder('score DESC')
         elsif sort_by == 'scoreLH'
-            @reviews = @landlord.reviews.reorder('score ASC').paginate(page: params[:page])
+            reviews = reviews.reorder('score ASC')
         elsif sort_by == 'dateHL'
-            @reviews = @landlord.reviews.reorder('created_at DESC').paginate(page: params[:page])
+            reviews = reviews.reorder('created_at DESC')
         elsif sort_by == 'dateLH'
-            @reviews = @landlord.reviews.reorder('created_at ASC').paginate(page: params[:page])    
-        end 
+            reviews = reviews.reorder('created_at ASC')
+        end
+        @reviews = reviews.paginate(page: params[:page])
     end
     
     def inquiries

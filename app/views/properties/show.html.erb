@@ -97,27 +97,20 @@ li.borderless { border-top: 0 none;
         <div class="map-container">
             <div
               id="property-info"
-              data-latitude=<% if @property.latitude.nil? %>
-                                  <%=  Geocoder.search(@property.address).first.coordinates[0]%>
-                              <% else %>
-                                  <%= @property.latitude %>
-                              <%end%>
-
-              data-longitude=<% if @property.longitude.nil? %>
-                                  <%=  Geocoder.search(@property.address).first.coordinates[1]%>
-                              <% else %>
-                                  <%= @property.longitude %>
-                              <%end%>
+              data-latitude="<%= @property.latitude %>"
+              data-longitude="<%= @property.longitude %>"
               >
               <h2>Housing Address <%= @property.address %></h2>
-              <br> <b>  Driving to campus <%= link_to image_tag("route.png") %>: <%= @property.time_from_campus_driving %> mins / <%= Geocoder::Calculations.distance_between([42.3657,-71.2597], [@property.latitude,@property.longitude]).round(3) %>   miles</b>
+              <br> <b>  Driving to campus <%= link_to image_tag("route.png") %>: <%= @property.time_from_campus_driving %> mins<% if @property.coordinates? %> / <%= @property.miles_to_campus %>   miles<% end %></b>
               <br> <b>  Walking to campus <%= link_to image_tag("walking.png") %>: <%= @property.time_from_campus_walking %> mins</b>
               <p><b>More info:</b><br><%= @property.additional_info %></p>
             </div>
             <div id="map"></div>
           </div>
 
+          <% if @property.coordinates? %>
           <iframe width="600" height="400" src="//maps.google.com/maps?q=<%= @property.latitude %>,<%= @property.longitude %>&z=14&output=embed"></iframe>
+          <% end %>
           <br>
 
         <%
@@ -153,9 +146,12 @@ li.borderless { border-top: 0 none;
           <%else%>
           <b> No Added Reviews for this property</b>
            <% end %>
+           <%= link_to "See all reviews of this landlord", reviews_of_landlord_path(id: @property.landlord_id) %>
         </li>
 
-        <% if @user.is_student %>
+        <% if @user.nil? %>
+            <%= link_to "< Back", "/properties", class: "btn btn-primary btn-lg" %>
+        <% elsif @user.is_student %>
             <%= link_to "< Back", "/properties", class: "btn btn-primary btn-lg" %>
             <%= link_to "Add review", new_review_url(:landlord_id => @property.landlord_id), class: "btn btn-primary btn-lg" %>
         <% else %>
