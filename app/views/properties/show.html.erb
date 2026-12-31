@@ -97,17 +97,9 @@ li.borderless { border-top: 0 none;
         <div class="map-container">
             <div
               id="property-info"
-              data-latitude=<% if @property.latitude.nil? %>
-                                  <%=  Geocoder.search(@property.address).first.coordinates[0]%>
-                              <% else %>
-                                  <%= @property.latitude %>
-                              <%end%>
+              data-latitude=<%= @property.latitude %>
 
-              data-longitude=<% if @property.longitude.nil? %>
-                                  <%=  Geocoder.search(@property.address).first.coordinates[1]%>
-                              <% else %>
-                                  <%= @property.longitude %>
-                              <%end%>
+              data-longitude=<%= @property.longitude %>
               >
               <h2>Housing Address <%= @property.address %></h2>
               <br> <b>  Driving to campus <%= link_to image_tag("route.png") %>: <%= @property.time_from_campus_driving %> mins / <%= Geocoder::Calculations.distance_between([42.3657,-71.2597], [@property.latitude,@property.longitude]).round(3) %>   miles</b>

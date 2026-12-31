@@ -2,6 +2,7 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 require "minitest/reporters"
+require_relative "support/network_guard"
 Minitest::Reporters.use!
 
 class ActiveSupport::TestCase

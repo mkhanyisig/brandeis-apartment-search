@@ -101,4 +101,8 @@ user_name:            ENV["GMAIL_USERNAME"],
 password:             ENV["GMAIL_PASSWORD"],
 authentication:       'plain',
 enable_starttls_auto: true  }
+
+  # Hosted demo: never send real email, and keep the site read-only.
+  config.action_mailer.perform_deliveries = false
+  config.x.read_only_demo = ENV.fetch("READ_ONLY_DEMO", "true") != "false"
 end

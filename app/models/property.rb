@@ -8,6 +8,4 @@ class Property < ApplicationRecord
   geocoded_by :address
   # update coordinate hooks
   geocoded_by :address
-  before_update :geocode
-  after_validation :geocode, :if => :address_changed?
 end
