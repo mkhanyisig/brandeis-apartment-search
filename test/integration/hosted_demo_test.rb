@@ -7,6 +7,7 @@ class HostedDemoTest < ActionDispatch::IntegrationTest
     Rails.configuration.x.read_only_demo = true
     @landlord = Landlord.find_by!(email: "maple.rentals@example.test")
     @property = @landlord.properties.first
+    @inquiry = Wishlist.joins(:student).find_by!(students: { email: "ada.demo@example.test" }, property: @property)
   end
 
   teardown do
@@ -81,10 +82,10 @@ class HostedDemoTest < ActionDispatch::IntegrationTest
     assert_refused
     delete "/properties/1/delete_file"
     assert_refused
-    post "/landlords/delete_inquiry", params: { wishlist_id: Wishlist.first.id }
+    post "/landlords/delete_inquiry", params: { wishlist_id: @inquiry.id }
     assert_refused
     assert_not_equal 1, @property.reload.rent_per_month
-    assert Wishlist.all.all?(&:is_interested)
+    assert @inquiry.reload.is_interested
   end
 
   test "student writes are refused and send no email" do
@@ -95,9 +96,9 @@ class HostedDemoTest < ActionDispatch::IntegrationTest
       post "/properties/add_to_wishlist", params: { property_id: @property.id }
       assert_refused
     end
-    post "/student_delete_inquiry", params: { wishlist_id: Wishlist.first.id }
+    post "/student_delete_inquiry", params: { wishlist_id: @inquiry.id }
     assert_refused
-    assert Wishlist.all.all?(&:is_interested)
+    assert @inquiry.reload.is_interested
     assert_empty ActionMailer::Base.deliveries
   end
 
